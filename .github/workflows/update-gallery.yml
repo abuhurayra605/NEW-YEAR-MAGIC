@@ -2,6 +2,10 @@ name: Update Memory Gallery
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'assets/photos/**'
+      - 'scripts/update_gallery.py'
 
 permissions:
   contents: write
@@ -11,6 +15,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Prepare photo folder
+        run: mkdir -p assets/photos
 
       - name: Generate gallery JSON
         run: python scripts/update_gallery.py
