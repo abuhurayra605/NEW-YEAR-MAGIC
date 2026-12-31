@@ -1,0 +1,33 @@
+name: Update Memory Gallery
+
+on:
+  push:
+    paths:
+      - "assets/photos/**"
+      - "scripts/update_gallery.py"
+      - ".github/workflows/update-gallery.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-gallery:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Generate gallery JSON
+        run: python scripts/update_gallery.py
+
+      - name: Save gallery changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/gallery.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto update memory gallery"
+            git push
+          fi
