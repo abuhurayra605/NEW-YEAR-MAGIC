@@ -14,8 +14,9 @@ input{width:100%;padding:14px;margin:10px 0;background:#101f3b;color:white;borde
 .item{background:#10203c;padding:8px;border-radius:12px;overflow:hidden}
 .item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:9px}
 .item button{width:100%;margin-top:7px;padding:9px;font-size:11px}
-.small{font-size:12px;color:#a9c9ed}
+.small{font-size:12px;color:#a9c9ed;overflow-wrap:anywhere}
 button:disabled{opacity:.5}
+#logout{display:none}
 @media(max-width:480px){.preview,.gallery{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
@@ -25,267 +26,205 @@ button:disabled{opacity:.5}
 <div class="eyebrow">✦ PRIVATE CONTROL CENTER ✦</div>
 <h1>Memory <span class="glow">Admin</span></h1>
 
+<section class="card panel" id="loginPanel">
+<h2 class="glow">Admin Login</h2>
+<p>Enter your private Admin Password.</p>
+<input id="password" type="password" placeholder="Admin Password" autocomplete="current-password">
+<button class="btn" id="login">SECURE LOGIN</button>
+<div class="info" id="status">Checking secure session...</div>
+</section>
+
+<div id="dashboard" hidden>
 <section class="card panel">
-<h2 class="glow">GitHub Connection</h2>
-<p>Repository: abuhurayra605/NEW-YEAR-MAGIC</p>
-
-<label>Fine-grained GitHub Token</label>
-<input id="token" type="password" placeholder="Paste your GitHub token here" autocomplete="off">
-
-<button class="btn" id="connect" onclick="connectGitHub()">CONNECT GITHUB</button>
-<div class="info" id="status">Enter your token to connect.</div>
+<h2 class="glow">Memory Control Center</h2>
+<p>Secure connection to your private GitHub repository.</p>
+<button class="btn" id="refresh">REFRESH GALLERY</button>
+<button class="btn" id="logout">LOG OUT</button>
+<div class="info" id="dashStatus">Connected.</div>
 </section>
 
 <section class="card panel">
 <h2 class="glow">Upload Memories</h2>
-<p>Select one or multiple photos.</p>
+<p>Select JPG, PNG, WebP or GIF photos. Maximum 4 MB per photo.</p>
 <input type="file" id="photos" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
 <div id="preview" class="preview"></div>
-<button class="btn" id="upload" onclick="uploadPhotos()" disabled>UPLOAD PHOTOS</button>
+<button class="btn" id="upload" disabled>UPLOAD PHOTOS</button>
 </section>
 
 <section class="card panel">
 <h2 class="glow">Manage Gallery</h2>
 <p class="small">Photos stored in assets/photos/</p>
-<button class="btn" id="refresh" onclick="loadGallery()" disabled>REFRESH GALLERY</button>
 <div id="gallery" class="gallery"></div>
 </section>
+</div>
 
 <a class="btn" href="../tree.html">VIEW MEMORY TREE →</a>
 </div>
 </main>
 
 <script>
-const OWNER = "abuhurayra605";
-const REPO = "NEW-YEAR-MAGIC";
-const BRANCH = "master";
-const API = `https://api.github.com/repos/${OWNER}/${REPO}/contents/`;
-
-let token = "";
-let currentPhotos = [];
-
+const ENDPOINT = "/api/admin";
 const $ = id => document.getElementById(id);
+let selectedFiles = [];
 
 function status(message){
   $("status").textContent = message;
 }
+function dashStatus(message){
+  $("dashStatus").textContent = message;
+}
 
-function headers(){
-  return {
-    "Accept":"application/vnd.github+json",
-    "Authorization":"Bearer "+token,
-    "X-GitHub-Api-Version":"2022-11-28"
+async function request(action, data = {}, method = "POST"){
+  const options = {
+    method,
+    credentials: "same-origin",
+    headers: {"Content-Type":"application/json"}
   };
-}
-
-async function api(path, options={}){
-  const response = await fetch(API + path, {
-    ...options,
-    headers:{...headers(), ...(options.headers||{})}
-  });
-
-  const data = await response.json().catch(()=>({}));
+  if(method === "POST"){
+    options.body = JSON.stringify({action,...data});
+  }
+  const response = await fetch(ENDPOINT, options);
+  const result = await response.json().catch(()=>({}));
   if(!response.ok){
-    throw new Error(data.message || `GitHub API error ${response.status}`);
+    const error = new Error(result.error || (response.status === 401 ? "Unauthorized." : "Request failed."));
+    error.status = response.status;
+    throw error;
   }
-  return data;
+  return result;
 }
 
-function encodePath(path){
-  return path.split("/").map(encodeURIComponent).join("/");
+function showDashboard(){
+  $("loginPanel").hidden = true;
+  $("dashboard").hidden = false;
+  $("logout").style.display = "inline-block";
+  loadGallery();
 }
 
-async function connectGitHub(){
-  const entered = $("token").value.trim();
-  if(!entered){
-    status("Please enter your GitHub token.");
-    return;
-  }
+function showLogin(message){
+  $("dashboard").hidden = true;
+  $("loginPanel").hidden = false;
+  $("logout").style.display = "none";
+  status(message);
+}
 
-  token = entered;
-  $("connect").disabled = true;
-  status("Connecting to GitHub...");
+async function checkSession(){
+  try{
+    await request("", {}, "GET");
+    showDashboard();
+  }catch(error){
+    showLogin("Please enter your Admin Password.");
+  }
+}
+
+$("login").addEventListener("click", async()=>{
+  const password = $("password").value;
+  if(!password) return status("Enter your Admin Password.");
+
+  $("login").disabled = true;
+  status("Verifying secure login...");
 
   try{
-    const response = await fetch(
-      `https://api.github.com/repos/${OWNER}/${REPO}`,
-      {headers:headers()}
-    );
-
-    if(!response.ok) throw new Error("Connection failed. Check token and repository permissions.");
-
-    $("upload").disabled = false;
-    $("refresh").disabled = false;
-    $("token").value = "";
-    status("GitHub connected successfully! Loading gallery...");
-    await loadGallery();
+    await request("login",{password});
+    $("password").value = "";
+    showDashboard();
   }catch(error){
-    token = "";
     status(error.message);
   }finally{
-    $("connect").disabled = false;
+    $("login").disabled = false;
   }
-}
+});
+
+$("password").addEventListener("keydown",event=>{
+  if(event.key === "Enter") $("login").click();
+});
+
+$("logout").addEventListener("click",async()=>{
+  try{
+    await request("logout");
+    $("gallery").innerHTML = "";
+    showLogin("You have been logged out.");
+  }catch(error){
+    dashStatus(error.message);
+  }
+});
+
+$("refresh").addEventListener("click",loadGallery);
 
 $("photos").addEventListener("change",()=>{
+  selectedFiles = [...$("photos").files];
   $("preview").innerHTML = "";
-  [...$("photos").files].forEach(file=>{
+
+  selectedFiles.forEach(file=>{
     const img = document.createElement("img");
     img.src = URL.createObjectURL(file);
     img.alt = file.name;
     img.style.cssText = "width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px";
     $("preview").appendChild(img);
   });
+
+  $("upload").disabled = selectedFiles.length === 0;
 });
 
 function fileToBase64(file){
   return new Promise((resolve,reject)=>{
     const reader = new FileReader();
-    reader.onload = ()=>{
-      resolve(reader.result.split(",")[1]);
-    };
+    reader.onload = ()=>resolve(reader.result.split(",")[1]);
     reader.onerror = ()=>reject(new Error("Could not read "+file.name));
     reader.readAsDataURL(file);
   });
 }
 
-async function getGallery(){
-  const data = await api("assets/data/gallery.json?ref="+BRANCH);
-  const binary = atob(data.content.replace(/\s/g,""));
-  const bytes = Uint8Array.from(binary,c=>c.charCodeAt(0));
-  return {
-    sha:data.sha,
-    photos:JSON.parse(new TextDecoder().decode(bytes)).photos || []
-  };
-}
-
-async function saveGallery(photos, sha){
-  const json = JSON.stringify({photos},null,2)+"\n";
-  const content = btoa(unescape(encodeURIComponent(json)));
-
-  await api("assets/data/gallery.json",{
-    method:"PUT",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify({
-      message:"Update memory gallery",
-      content,
-      sha,
-      branch:BRANCH
-    })
-  });
-}
-
 async function uploadPhotos(){
-  const files = [...$("photos").files];
-  if(!token) return status("Connect GitHub first.");
-  if(!files.length) return status("Choose photos first.");
+  if(!selectedFiles.length) return;
 
-  if(files.some(f=>f.size > 10*1024*1024)){
-    return status("Please keep each photo under 10 MB.");
+  if(selectedFiles.some(file=>file.size > 4*1024*1024)){
+    return dashStatus("Each photo must be smaller than 4 MB.");
   }
 
   $("upload").disabled = true;
-  status("Preparing upload...");
 
   try{
-    const gallery = await getGallery();
-    const updated = [...gallery.photos];
-
-    for(let i=0;i<files.length;i++){
-      const file = files[i];
-      const cleanName = file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const filename = Date.now()+"-"+i+"-"+cleanName;
-      const path = "assets/photos/"+filename;
-
-      status(`Uploading ${i+1}/${files.length}: ${file.name}`);
+    for(let i=0;i<selectedFiles.length;i++){
+      const file = selectedFiles[i];
+      dashStatus(`Uploading ${i+1}/${selectedFiles.length}: ${file.name}`);
 
       const content = await fileToBase64(file);
 
-      await api(encodePath(path),{
-        method:"PUT",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify({
-          message:"Upload memory photo: "+filename,
-          content,
-          branch:BRANCH
-        })
-      });
-
-      updated.push({
+      await request("upload",{
         name:file.name,
-        url:`https://${OWNER}.github.io/${REPO}/assets/photos/${encodeURIComponent(filename)}`,
-        path
+        mime:file.type,
+        content
       });
     }
 
-    await saveGallery(updated,gallery.sha);
+    selectedFiles = [];
     $("photos").value = "";
     $("preview").innerHTML = "";
-    status(`Success! ${files.length} photo(s) uploaded.`);
+    dashStatus("All selected photos uploaded successfully!");
     await loadGallery();
   }catch(error){
-    status("Upload error: "+error.message);
+    dashStatus("Upload error: "+error.message);
   }finally{
-    $("upload").disabled = false;
+    $("upload").disabled = selectedFiles.length === 0;
   }
 }
 
-async function deletePhoto(index){
-  if(!confirm("Delete this photo permanently from GitHub?")) return;
-
-  $("refresh").disabled = true;
-  status("Deleting photo...");
-
-  try{
-    const gallery = await getGallery();
-    const photo = gallery.photos[index];
-
-    if(!photo) throw new Error("Photo not found.");
-
-    const photoPath = photo.path || decodeURIComponent(
-      new URL(photo.url).pathname.split("/").slice(-1)[0]
-    );
-    const fullPath = photo.path || "assets/photos/" + photoPath;
-    const fileData = await api(encodePath(fullPath)+"?ref="+BRANCH);
-
-    await api(encodePath(fullPath),{
-      method:"DELETE",
-      headers:{"Content-Type":"application/json"},
-      body:JSON.stringify({
-        message:"Delete memory photo",
-        sha:fileData.sha,
-        branch:BRANCH
-      })
-    });
-
-    const remaining = gallery.photos.filter((_,i)=>i!==index);
-    await saveGallery(remaining,gallery.sha);
-
-    status("Photo deleted successfully.");
-    await loadGallery();
-  }catch(error){
-    status("Delete error: "+error.message);
-  }finally{
-    $("refresh").disabled = false;
-  }
-}
+$("upload").addEventListener("click",uploadPhotos);
 
 async function loadGallery(){
-  if(!token) return;
-
   $("gallery").innerHTML = "";
-  status("Loading gallery...");
+  dashStatus("Loading gallery...");
 
   try{
-    const gallery = await getGallery();
-    currentPhotos = gallery.photos;
+    const result = await request("",{}, "GET");
+    const photos = result.photos || [];
 
-    gallery.photos.forEach((photo,index)=>{
+    photos.forEach(photo=>{
       const item = document.createElement("div");
       item.className = "item";
 
       const img = document.createElement("img");
-      img.src = photo.url;
+      img.src = photo.url || photo.path;
       img.alt = photo.name || "Memory photo";
 
       const name = document.createElement("div");
@@ -295,17 +234,36 @@ async function loadGallery(){
       const del = document.createElement("button");
       del.className = "btn";
       del.textContent = "DELETE PHOTO";
-      del.onclick = ()=>deletePhoto(index);
+
+      del.addEventListener("click",()=>deletePhoto(photo.path));
 
       item.append(img,name,del);
       $("gallery").appendChild(item);
     });
 
-    status(`${gallery.photos.length} photo(s) in your gallery.`);
+    dashStatus(`${photos.length} photo(s) in your gallery.`);
   }catch(error){
-    status("Gallery error: "+error.message);
+    dashStatus("Gallery error: "+error.message);
+    if(error.message === "Unauthorized.") showLogin("Session expired. Please log in again.");
   }
 }
+
+async function deletePhoto(path){
+  if(!confirm("Delete this photo permanently?")) return;
+
+  dashStatus("Deleting photo...");
+
+  try{
+    await request("delete",{path});
+    dashStatus("Photo deleted successfully.");
+    await loadGallery();
+  }catch(error){
+    dashStatus("Delete error: "+error.message);
+    if(error.status === 401) showLogin("Session expired. Please log in again.");
+  }
+}
+
+checkSession();
 </script>
 </body>
 </html>

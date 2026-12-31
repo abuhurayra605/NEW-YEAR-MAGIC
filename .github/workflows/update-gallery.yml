@@ -2,10 +2,6 @@ name: Update Memory Gallery
 
 on:
   workflow_dispatch:
-  push:
-    paths:
-      - 'assets/photos/**'
-      - 'scripts/update_gallery.py'
 
 permissions:
   contents: write

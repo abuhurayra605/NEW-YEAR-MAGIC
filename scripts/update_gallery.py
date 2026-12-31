@@ -1,11 +1,8 @@
 import json
 from pathlib import Path
-from urllib.parse import quote
 
 PHOTO_DIR = Path("assets/photos")
 OUTPUT = Path("assets/data/gallery.json")
-
-BASE_URL = "https://abuhurayra605.github.io/NEW-YEAR-MAGIC/assets/photos/"
 
 PHOTO_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -14,10 +11,11 @@ photos = []
 
 for file in sorted(PHOTO_DIR.iterdir()):
     if file.is_file() and file.suffix.lower() in extensions:
+        path = file.as_posix()
         photos.append({
-            "name": file.stem,
-            "path": str(file),
-            "url": BASE_URL + quote(file.name)
+            "name": file.name,
+            "path": path,
+            "url": path
         })
 
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
