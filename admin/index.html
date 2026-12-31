@@ -45,7 +45,7 @@ button:disabled{opacity:.5}
 
 <section class="card panel">
 <h2 class="glow">Upload Memories</h2>
-<p>Select JPG, PNG, WebP or GIF photos. Maximum 4 MB per photo.</p>
+<p>Select JPG, PNG, WebP or GIF photos. Maximum 20 MB per photo. Select multiple photos for batch upload.</p>
 <input type="file" id="photos" accept="image/jpeg,image/png,image/webp,image/gif" multiple>
 <div id="preview" class="preview"></div>
 <button class="btn" id="upload" disabled>UPLOAD PHOTOS</button>
@@ -184,8 +184,8 @@ function fileToBase64(file){
 
 async function uploadPhotos(){
   if(!selectedFiles.length)return;
-  if(selectedFiles.some(f=>f.size>4*1024*1024))
-    return dashStatus("Each photo must be smaller than 4 MB.");
+  if(selectedFiles.some(f=>f.size>20*1024*1024))
+    return dashStatus("Each photo must be 20 MB or smaller.");
   $("upload").disabled=true;
   try{
     for(let i=0;i<selectedFiles.length;i++){
