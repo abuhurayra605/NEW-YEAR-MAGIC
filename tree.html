@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our Memory Tree</title>
+<link rel="stylesheet" href="assets/css/experience.css">
+<style>
+.tree{font-size:110px;margin:25px 0;filter:drop-shadow(0 0 25px #168cff);animation:sway 4s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(3deg)}}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px}
+.photo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 45% 45%;border:2px solid #65baff;box-shadow:0 0 15px #087bff77;cursor:pointer;transition:.3s}
+.photo:hover{transform:scale(1.06)}
+#viewer{position:fixed;inset:0;background:#000e;z-index:20;display:grid;place-items:center;padding:20px}
+#viewer img{max-width:95%;max-height:80vh;border-radius:15px}
+@media(max-width:500px){.gallery{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="content">
+<div class="eyebrow">✦ EVERY PHOTO TELLS A STORY ✦</div>
+<h1>Our Memory <span class="glow">Tree</span></h1>
+<p>Every picture is a leaf. Every memory is a little piece of magic.</p>
+<div class="tree">🌳</div>
+<div id="status" class="glow">Loading beautiful memories...</div>
+<div class="gallery" id="gallery"></div>
+<a class="btn" href="final.html">ONE LAST SURPRISE →</a>
+</div>
+</main>
+
+<div id="viewer" class="hidden" onclick="this.classList.add('hidden')">
+<img id="largePhoto" alt="Memory">
+</div>
+
+<script>
+async function loadMemories(){
+ const status=document.getElementById('status');
+ const gallery=document.getElementById('gallery');
+
+ try{
+  const response=await fetch('assets/data/gallery.json');
+  if(!response.ok)throw new Error('Gallery unavailable');
+
+  const data=await response.json();
+  const photos=data.photos||[];
+
+  gallery.innerHTML='';
+
+  photos.forEach(photo=>{
+   if(!photo.url)return;
+
+   const img=document.createElement('img');
+   img.className='photo';
+   img.src=photo.url;
+   img.alt=photo.name||'Beautiful memory';
+   img.loading='lazy';
+
+   img.onclick=()=>{
+    document.getElementById('largePhoto').src=photo.url;
+    document.getElementById('viewer').classList.remove('hidden');
+   };
+
+   gallery.appendChild(img);
+  });
+
+  status.textContent=photos.length
+   ? `${photos.length} beautiful memories ❤️`
+   : 'Your tree is waiting for its first memory. ❤️';
+
+ }catch(error){
+  status.textContent='Could not load memories. Please try again.';
+ }
+}
+loadMemories();
+</script>
+</body>
+</html>

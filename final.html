@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy New Year 2027 ❤️</title>
+<link rel="stylesheet" href="assets/css/experience.css">
+<style>
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+.final-content{position:relative;z-index:2}
+</style>
+</head>
+<body>
+<canvas id="fireworks"></canvas>
+<main class="page"><div class="content final-content">
+<div class="eyebrow">✦ A NEW CHAPTER, A BEAUTIFUL BEGINNING ✦</div>
+<h1>HAPPY <span class="glow">NEW YEAR</span></h1>
+<div class="glow" style="font-size:75px;font-weight:900">2027</div>
+<div class="card" style="margin-top:30px">
+<p style="font-size:18px">May your days be filled with laughter, your dreams find their wings, and your heart always find reasons to shine.</p>
+<h2 class="glow" style="margin-top:20px">Wishing You Endless Happiness ❤️</h2>
+</div>
+<p style="margin-top:25px">A little journey made with love, just for you.</p>
+<a class="btn" href="index.html">EXPERIENCE AGAIN ↻</a>
+</div></main>
+<script>
+const c=document.getElementById('fireworks'),x=c.getContext('2d');
+let W,H,balls=[];
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+function burst(){
+const a=Math.random()*W,b=Math.random()*H*.65+30;
+for(let i=0;i<55;i++){const angle=Math.PI*2*i/55,s=Math.random()*3+1;balls.push({x:a,y:b,vx:Math.cos(angle)*s,vy:Math.sin(angle)*s,life:90})}
+}
+function draw(){
+x.clearRect(0,0,W,H);
+if(Math.random()<.035)burst();
+balls.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;x.fillStyle=`rgba(100,190,255,${p.life/90})`;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill()});
+balls=balls.filter(p=>p.life>0);
+requestAnimationFrame(draw);
+}
+resize();draw();onresize=resize;
+</script>
+</body>
+</html>

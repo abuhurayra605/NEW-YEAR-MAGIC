@@ -1,0 +1,30 @@
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+background:radial-gradient(ellipse at 50% 35%,#10275a,#050d22 55%,#020611);
+color:#fff;font-family:Arial,sans-serif;min-height:100vh;overflow-x:hidden
+}
+.page{
+min-height:100vh;display:flex;align-items:center;
+justify-content:center;text-align:center;padding:25px;
+position:relative;overflow:hidden
+}
+.content{width:min(100%,650px);position:relative;z-index:2}
+.eyebrow{color:#78caff;letter-spacing:4px;font-size:11px;margin-bottom:25px}
+h1{font-size:clamp(38px,9vw,75px);text-shadow:0 0 25px #087bff;margin:20px 0}
+p{color:#c4d8f5;line-height:1.9}
+.btn{
+display:inline-block;margin:25px 7px 0;padding:15px 25px;
+border:1px solid #48aaff;border-radius:40px;
+background:linear-gradient(120deg,#0649ad,#153d9c);
+color:white;text-decoration:none;letter-spacing:1.5px;
+font-size:12px;cursor:pointer;box-shadow:0 0 25px #006aff77;
+transition:.3s
+}
+.btn:hover{transform:translateY(-4px);box-shadow:0 0 35px #168cff}
+.glow{color:#9adfff;text-shadow:0 0 18px #008cff}
+.card{
+background:#0a1730cc;border:1px solid #347fc477;
+border-radius:22px;padding:28px;box-shadow:0 0 40px #006eff22
+}
+.letter{font-size:19px;line-height:2;color:#fff;margin:25px 0}
+.hidden{display:none!important}

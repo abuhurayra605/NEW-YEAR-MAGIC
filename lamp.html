@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Magical Lamp</title>
+<link rel="stylesheet" href="assets/css/experience.css">
+<style>
+.scene{height:390px;position:relative;margin:15px auto}
+.post{position:absolute;width:13px;height:250px;background:linear-gradient(90deg,#26364e,#b1c5dc,#24364c);bottom:0;left:50%;transform:translateX(-50%);border-radius:8px;box-shadow:0 0 15px #448cff55}
+.arm{position:absolute;width:115px;height:12px;background:#a6bdd8;top:80px;left:calc(50% - 5px);border-radius:10px}
+.head{position:absolute;width:80px;height:45px;top:85px;left:calc(50% + 65px);background:#334a68;border:3px solid #9bb8d7;border-radius:50% 50% 12px 12px;transition:.3s}
+.bulb{position:absolute;width:25px;height:25px;border-radius:50%;background:#52647d;top:119px;left:calc(50% + 93px);transition:.3s}
+.light .bulb{background:#fff5a4;box-shadow:0 0 30px 15px #ffd76a,0 0 100px 50px #ffcf5366}
+.light .head{background:#ffdc77;box-shadow:0 0 40px #ffc94b}
+.cord{position:absolute;top:125px;left:calc(50% + 32px);height:115px;width:4px;background:#e4d9bd;touch-action:none;cursor:grab;z-index:5}
+.pull{position:absolute;bottom:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:#f3d18a;border:2px solid white}
+.light .scene:after{content:"";position:absolute;top:135px;left:50%;width:220px;height:220px;transform:translateX(5%);background:radial-gradient(circle,#ffda7544,transparent 70%);pointer-events:none}
+</style>
+</head>
+<body>
+<main class="page"><div class="content">
+<div class="eyebrow">✦ MAKE A WISH ✦</div>
+<h1>The Magical <span class="glow">Lamp</span></h1>
+<p>Pull the little cord and let your wish light up the night.</p>
+<div class="scene" id="scene">
+<div class="post"></div><div class="arm"></div><div class="head"></div><div class="bulb"></div>
+<div class="cord" id="cord"><div class="pull"></div></div>
+</div>
+<p id="instruction">↓ Pull the hanging cord down ↓</p>
+<p id="lit" class="glow hidden">Your wish is now shining bright ✨</p>
+</div></main>
+<script>
+const cord=document.getElementById('cord');
+let start=0,drag=false,done=false;
+function begin(e){if(done)return;drag=true;start=e.clientY;cord.setPointerCapture(e.pointerId)}
+function move(e){if(!drag||done)return;const d=e.clientY-start;cord.style.transform=`translateY(${Math.max(0,Math.min(d,100))}px)`;if(d>65)ignite()}
+function end(){drag=false;if(!done)cord.style.transform=''}
+function ignite(){
+if(done)return;done=true;drag=false;
+document.getElementById('scene').classList.add('light');
+document.getElementById('instruction').classList.add('hidden');
+document.getElementById('lit').classList.remove('hidden');
+cord.style.transform='translateY(65px)';
+setTimeout(()=>location.href='tree.html',2000);
+}
+cord.addEventListener('pointerdown',begin);
+cord.addEventListener('pointermove',move);
+cord.addEventListener('pointerup',end);
+cord.addEventListener('pointercancel',end);
+</script>
+</body>
+</html>

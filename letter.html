@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A Little Letter ❤️</title>
+<link rel="stylesheet" href="assets/css/experience.css">
+<style>
+.envelope{width:230px;height:155px;margin:45px auto;position:relative;background:#164b9c;border-radius:8px;box-shadow:0 0 35px #087bff;cursor:pointer;display:grid;place-items:center}
+.envelope:before{content:"";position:absolute;top:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:85px solid #347bd0;transform-origin:top;transition:transform .8s;z-index:3}
+.envelope.open:before{transform:rotateX(180deg)}
+.seal{font-size:38px;z-index:2}
+.letter-card{animation:rise 1s ease}
+@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+</style>
+</head>
+<body>
+<main class="page"><div class="content">
+<div class="eyebrow">✦ A MESSAGE FROM THE HEART ✦</div>
+<h1>A Little <span class="glow">Letter</span></h1>
+<p>Some wishes are too special to be left unsaid.</p>
+<div class="envelope" id="envelope" onclick="openLetter()"><span class="seal">❤️</span></div>
+<p id="hint">Tap the envelope to open your letter</p>
+<div class="card letter-card hidden" id="message">
+<div class="glow">To Someone Special ❤️</div>
+<div class="letter">তোমার জীবনের প্রতিটি সকাল শুরু হোক একরাশ হাসি আর সুন্দর স্বপ্ন নিয়ে। ❤️</div>
+<p>May every new day bring you happiness, peace and beautiful memories.</p>
+<a class="btn" href="lamp.html">CONTINUE THE MAGIC →</a>
+</div>
+</div></main>
+<script>
+function openLetter(){
+document.getElementById('envelope').classList.add('open');
+setTimeout(()=>{
+document.getElementById('message').classList.remove('hidden');
+document.getElementById('hint').classList.add('hidden');
+},650);
+}
+</script>
+</body>
+</html>
