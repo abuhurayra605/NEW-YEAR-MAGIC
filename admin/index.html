@@ -240,13 +240,15 @@ async function deletePhoto(index){
     const gallery = await getGallery();
     const photo = gallery.photos[index];
 
-    if(!photo || !photo.path){
-      throw new Error("Photo path unavailable. Refresh and try again.");
-    }
+    if(!photo) throw new Error("Photo not found.");
 
-    const fileData = await api(encodePath(photo.path)+"?ref="+BRANCH);
+    const photoPath = photo.path || decodeURIComponent(
+      new URL(photo.url).pathname.split("/").slice(-1)[0]
+    );
+    const fullPath = photo.path || "assets/photos/" + photoPath;
+    const fileData = await api(encodePath(fullPath)+"?ref="+BRANCH);
 
-    await api(encodePath(photo.path),{
+    await api(encodePath(fullPath),{
       method:"DELETE",
       headers:{"Content-Type":"application/json"},
       body:JSON.stringify({

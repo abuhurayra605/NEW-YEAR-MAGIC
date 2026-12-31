@@ -16,6 +16,7 @@ for file in sorted(PHOTO_DIR.iterdir()):
     if file.is_file() and file.suffix.lower() in extensions:
         photos.append({
             "name": file.stem,
+            "path": str(file),
             "url": BASE_URL + quote(file.name)
         })
 
