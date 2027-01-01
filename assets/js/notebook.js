@@ -60,12 +60,22 @@ const counter=document.getElementById("counter");
 const prev=document.getElementById("prev");
 const next=document.getElementById("next");
 const finish=document.getElementById("finish");
+const sealedEnding=document.getElementById("sealedEnding");
+const sealedScene=document.getElementById("sealedScene");
+const letterReveal=document.getElementById("letterReveal");
+const letterText=document.getElementById("letterText");
+const openLetter=document.getElementById("openLetter");
 
 let index=0,locked=false,startX=0;
 
 function render(){
   const n=notes[index];
   title.textContent=n[0];
+  paper.classList.toggle("final-page",index===notes.length-1);
+  sealedEnding.hidden=index!==notes.length-1;
+  sealedScene.hidden=false;
+  letterReveal.hidden=true;
+  letterText.textContent=notes[notes.length-1][1];
   bn.textContent=n[1];
   en.textContent=""; en.hidden=true;
   number.textContent=String(index+1).padStart(2,"0")+" / 10";
@@ -95,6 +105,11 @@ function turn(step){
     },260);
   },240);
 }
+
+openLetter.addEventListener("click",()=>{
+  sealedScene.hidden=true;
+  letterReveal.hidden=false;
+});
 
 prev.addEventListener("click",()=>turn(-1));
 next.addEventListener("click",()=>turn(1));
