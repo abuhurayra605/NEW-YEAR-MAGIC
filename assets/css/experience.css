@@ -28,3 +28,90 @@ border-radius:22px;padding:28px;box-shadow:0 0 40px #006eff22
 }
 .letter{font-size:19px;line-height:2;color:#fff;margin:25px 0}
 .hidden{display:none!important}
+
+/* ===== MOBILE RESPONSIVE UPGRADE ===== */
+html{
+ width:100%;
+ min-height:100%;
+ overflow-x:clip;
+}
+body{
+ width:100%;
+ min-width:0;
+ overflow-x:clip;
+}
+.page{
+ width:100%;
+ min-height:100svh;
+ padding:clamp(14px,4vw,25px);
+ overflow-x:clip;
+}
+.content{
+ width:100%;
+ max-width:650px;
+ min-width:0;
+ margin-inline:auto;
+}
+h1{
+ font-size:clamp(29px,7.5vw,75px);
+ line-height:1.15;
+ overflow-wrap:anywhere;
+}
+p{
+ font-size:clamp(14px,3.8vw,17px);
+ line-height:1.7;
+ overflow-wrap:anywhere;
+}
+.eyebrow{
+ font-size:clamp(9px,2.7vw,11px);
+ letter-spacing:clamp(1.5px,1vw,4px);
+ margin-bottom:18px;
+}
+.btn{
+ max-width:100%;
+ padding:13px 19px;
+ margin:18px 4px 0;
+ font-size:11px;
+ letter-spacing:1px;
+ white-space:normal;
+}
+.card{
+ width:100%;
+ padding:clamp(16px,4vw,28px);
+}
+.letter{
+ font-size:clamp(15px,4vw,19px);
+ line-height:1.8;
+ overflow-wrap:anywhere;
+}
+img,canvas,video,svg{
+ max-width:100%;
+}
+@media(max-width:600px){
+ .page{
+  padding:16px 12px 22px;
+ }
+ .content{
+  max-width:100%;
+ }
+ .envelope{
+  width:min(230px,75vw);
+  height:auto;
+  aspect-ratio:230/155;
+  margin:30px auto;
+ }
+ .scene{
+  width:100%;
+  max-width:390px;
+  margin:12px auto;
+  transform:scale(.88);
+  transform-origin:top center;
+  margin-bottom:-35px;
+ }
+}
+@media(max-width:380px){
+ .page{padding:12px 9px 18px}
+ h1{font-size:clamp(27px,8vw,34px)}
+ .btn{padding:12px 14px;font-size:10px}
+ .card{padding:14px}
+}
