@@ -2,40 +2,416 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>A Little Letter ❤️</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030817">
+<title>The Grand Aurora Butterfly ✨</title>
 <link rel="stylesheet" href="assets/css/experience.css">
+
 <style>
-.envelope{width:230px;height:155px;margin:45px auto;position:relative;background:#164b9c;border-radius:8px;box-shadow:0 0 35px #087bff;cursor:pointer;display:grid;place-items:center}
-.envelope:before{content:"";position:absolute;top:0;border-left:115px solid transparent;border-right:115px solid transparent;border-top:85px solid #347bd0;transform-origin:top;transition:transform .8s;z-index:3}
-.envelope.open:before{transform:rotateX(180deg)}
-.seal{font-size:38px;z-index:2}
-.letter-card{animation:rise 1s ease}
-@keyframes rise{from{opacity:0;transform:translateY(35px)}to{opacity:1;transform:translateY(0)}}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden}
+body{
+ background:#030817;
+ color:#fff;
+ font-family:system-ui,Arial,sans-serif;
+}
+.page{
+ position:relative;
+ width:100%;
+ height:100dvh;
+ min-height:100svh;
+ overflow:hidden;
+ display:grid;
+ place-items:center;
+ isolation:isolate;
+ background:
+ radial-gradient(ellipse at 50% 48%,#102d65 0%,#08152f 38%,#030817 75%);
+}
+#universe{
+ position:absolute;inset:0;
+ width:100%;height:100%;
+ z-index:-1;
+}
+.aurora{
+ position:absolute;
+ width:150%;height:55%;
+ left:-25%;top:8%;
+ border-radius:50%;
+ filter:blur(55px);
+ opacity:.25;
+ background:conic-gradient(from 20deg,transparent,#087bff,#58d8ff,#b18aff,transparent,#ffd36b,transparent);
+ animation:auroraMove 12s ease-in-out infinite alternate;
+ pointer-events:none;
+}
+.aurora.two{
+ top:55%;opacity:.12;
+ animation-duration:17s;
+ animation-direction:alternate-reverse;
+}
+@keyframes auroraMove{
+ from{transform:rotate(-12deg) scale(.9) translateY(-4%)}
+ to{transform:rotate(15deg) scale(1.15) translateY(5%)}
+}
+.content{
+ position:relative;z-index:3;
+ width:min(94%,680px);
+ text-align:center;
+ padding:18px 12px;
+}
+.eyebrow{
+ color:#a8dfff;
+ font-size:10px;
+ letter-spacing:4px;
+ font-weight:700;
+ text-shadow:0 0 15px #168bff;
+}
+h1{
+ margin:12px 0 5px;
+ font-size:clamp(27px,7vw,48px);
+ letter-spacing:2px;
+ font-weight:900;
+ background:linear-gradient(110deg,#fff,#75d8ff,#fff,#f6d58b,#fff);
+ background-size:250% auto;
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+ filter:drop-shadow(0 0 16px #168bff88);
+ animation:titleShine 6s linear infinite;
+}
+@keyframes titleShine{to{background-position:250% center}}
+.subtitle{
+ margin:0;
+ color:#b9d9f7;
+ font-size:13px;
+ letter-spacing:.5px;
+}
+.butterfly-stage{
+ position:relative;
+ width:min(90vw,440px);
+ height:clamp(230px,42vh,350px);
+ margin:2px auto 0;
+ display:grid;
+ place-items:center;
+ perspective:900px;
+}
+.butterfly-glow{
+ position:absolute;
+ width:65%;height:65%;
+ border-radius:50%;
+ background:radial-gradient(circle,#168bff55,transparent 70%);
+ filter:blur(25px);
+ animation:corePulse 3s ease-in-out infinite;
+}
+@keyframes corePulse{
+ 50%{transform:scale(1.35);opacity:.65}
+}
+.butterfly{
+ position:relative;
+ width:260px;height:220px;
+ transform-style:preserve-3d;
+ animation:floatButterfly 4s ease-in-out infinite;
+ filter:drop-shadow(0 0 16px #168bff);
+}
+@keyframes floatButterfly{
+ 0%,100%{transform:translateY(0) rotateY(-8deg)}
+ 50%{transform:translateY(-13px) rotateY(8deg)}
+}
+.wing{
+ position:absolute;
+ top:25px;
+ width:130px;height:160px;
+ border:1px solid #a5eaff;
+ overflow:hidden;
+ background:
+ radial-gradient(ellipse at 50% 55%,#8cecff88,transparent 55%),
+ linear-gradient(135deg,#0a4d9cdd,#168bff66 48%,#b9eaff55);
+ box-shadow:inset 0 0 25px #8cecff66,0 0 20px #168bff88;
+}
+.wing:before{
+ content:"";
+ position:absolute;inset:8px;
+ border:1px solid #bceeff99;
+ border-radius:65% 35% 65% 35%;
+ transform:rotate(25deg);
+ box-shadow:0 0 12px #8cecff;
+}
+.wing:after{
+ content:"";
+ position:absolute;inset:18px;
+ background:repeating-linear-gradient(125deg,transparent 0 14px,#bceeff66 15px 16px,transparent 17px 25px);
+ opacity:.8;
+}
+.wing.left{
+ left:0;
+ border-radius:90% 15% 75% 30%;
+ transform-origin:100% 75%;
+ animation:wingLeft 1.8s ease-in-out infinite alternate;
+}
+.wing.right{
+ right:0;
+ border-radius:15% 90% 30% 75%;
+ transform-origin:0% 75%;
+ animation:wingRight 1.8s ease-in-out infinite alternate;
+}
+.wing.lower{
+ top:105px;width:105px;height:95px;
+ opacity:.85;
+}
+.wing.lower.left{
+ left:14px;
+ border-radius:20% 75% 65% 70%;
+}
+.wing.lower.right{
+ right:14px;
+ border-radius:75% 20% 70% 65%;
+}
+@keyframes wingLeft{
+ from{transform:rotateY(5deg) rotateZ(-8deg) scaleX(.88)}
+ to{transform:rotateY(48deg) rotateZ(5deg) scaleX(1.04)}
+}
+@keyframes wingRight{
+ from{transform:rotateY(-5deg) rotateZ(8deg) scaleX(.88)}
+ to{transform:rotateY(-48deg) rotateZ(-5deg) scaleX(1.04)}
+}
+.butterfly-body{
+ position:absolute;
+ z-index:5;
+ width:9px;height:155px;
+ left:calc(50% - 4px);top:34px;
+ border-radius:100%;
+ background:linear-gradient(90deg,#7d4b16,#fff2bd,#d9a43d,#fff);
+ box-shadow:0 0 12px #ffe6a1,0 0 28px #168bff;
+}
+.butterfly-body:before,.butterfly-body:after{
+ content:"";position:absolute;
+ width:40px;height:45px;top:-20px;
+ border-top:2px solid #ffe6a1;
+ border-radius:50%;
+}
+.butterfly-body:before{right:1px;transform:rotate(-35deg)}
+.butterfly-body:after{left:1px;transform:rotate(35deg)}
+.sparkle-orbit{
+ position:absolute;inset:4%;
+ border:1px solid #64caff55;
+ border-radius:50%;
+ transform:rotateX(68deg) rotateZ(-15deg);
+ box-shadow:0 0 18px #168bff55,inset 0 0 15px #168bff33;
+ animation:orbitSpin 12s linear infinite;
+ pointer-events:none;
+}
+.sparkle-orbit.second{
+ inset:12%;
+ border-color:#f6d58b66;
+ transform:rotateX(70deg) rotateZ(35deg);
+ animation-duration:17s;
+ animation-direction:reverse;
+}
+@keyframes orbitSpin{to{rotate:360deg}}
+.action{
+ position:relative;
+ border:1px solid #9cddff;
+ border-radius:50px;
+ padding:14px 26px;
+ color:#fff;
+ font-size:12px;
+ font-weight:800;
+ letter-spacing:2px;
+ background:linear-gradient(110deg,#073b86,#087bdb,#152e73);
+ box-shadow:0 0 18px #168bff,0 0 38px #087bff66,inset 0 0 15px #9cddff44;
+ cursor:pointer;
+ animation:buttonGlow 2.5s ease-in-out infinite alternate;
+}
+@keyframes buttonGlow{
+ to{box-shadow:0 0 28px #168bff,0 0 55px #087bff99,inset 0 0 20px #fff5}
+}
+.action:active{transform:scale(.96)}
+.hint{
+ margin:12px 0 0;
+ font-size:10px;
+ color:#91bce5;
+ letter-spacing:1px;
+}
+.message{
+ width:min(100%,470px);
+ margin:14px auto 0;
+ padding:19px 17px;
+ border:1px solid #9bdcff88;
+ border-radius:18px;
+ background:linear-gradient(145deg,#0b2147eF,#08152feF);
+ box-shadow:0 0 25px #168bff55,inset 0 0 25px #168bff18;
+ animation:messageRise 1.2s ease both;
+}
+@keyframes messageRise{
+ from{opacity:0;transform:translateY(35px) scale(.94)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+.message h2{
+ margin:0 0 12px;
+ color:#ffe6a1;
+ font-size:19px;
+ text-shadow:0 0 14px #d9a43d;
+}
+.message .bengali{
+ color:#fff;
+ font-size:17px;
+ line-height:1.9;
+}
+.message p{
+ color:#b9d9f7;
+ font-size:11px;
+ line-height:1.7;
+}
+.next{
+ display:inline-block;
+ margin-top:10px;
+ text-decoration:none;
+ color:#fff;
+ border:1px solid #f3d28c;
+ border-radius:40px;
+ padding:12px 17px;
+ font-size:10px;
+ font-weight:800;
+ letter-spacing:1px;
+ background:linear-gradient(110deg,#174a91,#876126);
+ box-shadow:0 0 18px #d6a64c66;
+}
+.hidden{display:none!important}
+.page.awakened .butterfly{
+ animation:butterflyAwake 2s ease-in-out infinite alternate;
+ filter:drop-shadow(0 0 25px #6de4ff) drop-shadow(0 0 38px #d9a43d);
+}
+@keyframes butterflyAwake{
+ from{transform:scale(1) translateY(0)}
+ to{transform:scale(1.12) translateY(-8px)}
+}
+.page.awakened .aurora{opacity:.48;filter:blur(38px)}
+.page.awakened .wing{filter:brightness(1.55) saturate(1.3)}
+@media(max-height:700px){
+ .content{padding:8px}
+ .eyebrow{font-size:9px}
+ h1{margin:7px 0 3px}
+ .butterfly-stage{height:clamp(190px,37vh,260px)}
+ .butterfly{transform:scale(.82)}
+ .message{margin-top:7px;padding:12px}
+ .message .bengali{font-size:15px;line-height:1.65}
+ .message p{margin:7px 0}
+}
+@media(max-width:380px){
+ .butterfly-stage{height:215px}
+ .butterfly{transform:scale(.78)}
+ .message{padding:12px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
 </style>
 </head>
+
 <body>
-<main class="page"><div class="content">
+<main class="page" id="page">
+<canvas id="universe"></canvas>
+<div class="aurora"></div>
+<div class="aurora two"></div>
+
+<section class="content">
 <div class="eyebrow">✦ A MESSAGE FROM THE HEART ✦</div>
-<h1>A Little <span class="glow">Letter</span></h1>
-<p>Some wishes are too special to be left unsaid.</p>
-<div class="envelope" id="envelope" onclick="openLetter()"><span class="seal">❤️</span></div>
-<p id="hint">Tap the envelope to open your letter</p>
-<div class="card letter-card hidden" id="message">
-<div class="glow">To Someone Special ❤️</div>
-<div class="letter">তোমার জীবনের প্রতিটি সকাল শুরু হোক একরাশ হাসি আর সুন্দর স্বপ্ন নিয়ে। ❤️</div>
-<p>May every new day bring you happiness, peace and beautiful memories.</p>
-<a class="btn" href="lamp.html">CONTINUE THE MAGIC →</a>
+<h1>THE GRAND AURORA</h1>
+<p class="subtitle">A little wonder is waiting beyond the stars...</p>
+
+<div class="butterfly-stage">
+<div class="sparkle-orbit"></div>
+<div class="sparkle-orbit second"></div>
+<div class="butterfly-glow"></div>
+<div class="butterfly" id="butterfly">
+<div class="wing left"></div>
+<div class="wing right"></div>
+<div class="wing lower left"></div>
+<div class="wing lower right"></div>
+<div class="butterfly-body"></div>
 </div>
-</div></main>
+</div>
+
+<button class="action" id="awaken" type="button">
+AWAKEN THE BUTTERFLY ✦
+</button>
+<p class="hint" id="hint">Touch the light and discover the magic</p>
+
+<article class="message hidden" id="message">
+<h2>To Someone Special ❤️</h2>
+<div class="bengali">
+তোমার জীবনের প্রতিটি সকাল শুরু হোক একরাশ হাসি আর সুন্দর স্বপ্ন নিয়ে। ❤️
+</div>
+<p>May every new day bring you happiness, peace and beautiful memories.</p>
+<a class="next" href="lamp.html">ENTER THE NEXT WONDER ✦</a>
+</article>
+</section>
+</main>
+
 <script>
-function openLetter(){
-document.getElementById('envelope').classList.add('open');
-setTimeout(()=>{
-document.getElementById('message').classList.remove('hidden');
-document.getElementById('hint').classList.add('hidden');
-},650);
+(()=>{
+const page=document.getElementById('page');
+const canvas=document.getElementById('universe');
+const ctx=canvas.getContext('2d');
+const button=document.getElementById('awaken');
+const message=document.getElementById('message');
+const hint=document.getElementById('hint');
+
+let w=0,h=0,dpr=1,particles=[],active=false;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function resize(){
+ dpr=Math.min(window.devicePixelRatio||1,1.6);
+ w=innerWidth;h=innerHeight;
+ canvas.width=Math.round(w*dpr);
+ canvas.height=Math.round(h*dpr);
+ canvas.style.width=w+'px';
+ canvas.style.height=h+'px';
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ const count=Math.min(105,Math.max(45,Math.floor(w*h/9500)));
+ particles=Array.from({length:count},()=>({
+  x:Math.random()*w,y:Math.random()*h,
+  r:Math.random()*1.5+.35,
+  speed:Math.random()*.35+.08,
+  phase:Math.random()*6.28,
+  gold:Math.random()>.72
+ }));
 }
+function draw(){
+ ctx.clearRect(0,0,w,h);
+ const t=Date.now()*.001;
+ for(const p of particles){
+  p.y-=p.speed*(active?1.8:1);
+  p.x+=Math.sin(t+p.phase)*.25;
+  if(p.y<-5){p.y=h+5;p.x=Math.random()*w}
+  const glow=p.gold?'255,218,143':'119,207,255';
+  ctx.beginPath();
+  ctx.fillStyle=`rgba(${glow},${.35+Math.sin(t*2+p.phase)*.25})`;
+  ctx.shadowBlur=active?12:5;
+  ctx.shadowColor=p.gold?'#ffd36b':'#168bff';
+  ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+  ctx.fill();
+ }
+ ctx.shadowBlur=0;
+ if(!reduced)requestAnimationFrame(draw);
+}
+resize();draw();
+window.addEventListener('resize',resize);
+
+button.addEventListener('click',()=>{
+ if(active)return;
+ active=true;
+ page.classList.add('awakened');
+ button.disabled=true;
+ button.textContent='THE LIGHT IS AWAKENING ✨';
+ hint.textContent='A beautiful surprise is unfolding...';
+
+ setTimeout(()=>{
+  message.classList.remove('hidden');
+  button.classList.add('hidden');
+  hint.classList.add('hidden');
+ },1800);
+});
+})();
 </script>
 </body>
 </html>
