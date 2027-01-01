@@ -76,6 +76,7 @@ function dashStatus(m){ $("dashStatus").textContent=m; }
 
 async function gh(path, options={}) {
   const response = await fetch(API + path, {
+    cache:"no-store",
     ...options,
     headers: {
       "Accept":"application/vnd.github+json",
@@ -91,7 +92,7 @@ async function gh(path, options={}) {
 
 async function readGallery(){
   try {
-    const file = await gh("assets/data/gallery.json?ref="+BRANCH);
+    const file = await gh("assets/data/gallery.json?ref="+BRANCH+"&_="+Date.now());
     return {
       sha:file.sha,
       data:JSON.parse(atob(file.content.replace(/\n/g,"")))
