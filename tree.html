@@ -36,35 +36,44 @@ body{
 .roots{stroke:url(#wood);stroke-width:23}
 .photo-layer{position:absolute;inset:0;z-index:4;pointer-events:none}
 .hanging-photo{
- position:absolute;width:94px;height:122px;
- transform:translateX(-50%);z-index:4;
- animation:photoFloat 5s ease-in-out infinite;
- pointer-events:auto;
+ position:absolute;width:86px;height:112px;
+ transform:translateX(-50%) rotate(var(--tilt,0deg));
+ transform-origin:50% -20px;
+ z-index:4;pointer-events:auto;
 }
-.hanging-photo:nth-child(2n){animation-delay:-1.5s}
-.hanging-photo:nth-child(3n){animation-delay:-2.5s}
 .hanging-photo:before{
- content:"";position:absolute;width:2px;height:24px;
- background:linear-gradient(#6bbcff,#d6eaff);
- top:-23px;left:50%;box-shadow:0 0 8px #168cff;
+ content:"";position:absolute;width:2px;height:21px;
+ top:-20px;left:50%;
+ background:linear-gradient(#d8edff,#75baff);
+ box-shadow:0 0 7px #168cff;
+}
+.hanging-photo:after{
+ content:"";position:absolute;width:10px;height:10px;
+ top:-25px;left:calc(50% - 5px);
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff,#70c5ff 65%,#1672d8);
+ border:1px solid #d9f2ff;
+ box-shadow:0 0 9px #168cff;
 }
 .photo-frame{
- width:100%;height:100%;padding:6px 6px 14px;
- background:linear-gradient(145deg,#e9e4d9,#fff,#c8d9ed);
- border:2px solid #b9dfff;border-radius:3px;
- box-shadow:0 0 14px #168cff99,0 5px 18px #0009;
+ width:100%;height:100%;padding:5px 5px 12px;
+ background:linear-gradient(145deg,#f5f0e6,#fff,#c8d9ed);
+ border:2px solid #d3eaff;border-radius:4px;
+ box-shadow:0 3px 12px #000b,0 0 12px #168cff77;
  position:relative;
 }
-.photo-frame:before{
- content:"";position:absolute;top:-7px;left:calc(50% - 6px);
- width:12px;height:12px;border-radius:50%;
- background:#d9efff;border:2px solid #4caaff;
-}
+.photo-frame:before{content:none}
 .photo-frame img{
  width:100%;height:100%;display:block;object-fit:cover;
  border-radius:2px;cursor:pointer;
 }
-.photo-frame:hover{box-shadow:0 0 28px #168cff}
+.photo-frame:hover{box-shadow:0 0 23px #168cff}
+@media(max-width:700px){
+ .hanging-photo{width:65px;height:88px}
+ .hanging-photo:before{height:17px;top:-16px}
+ .hanging-photo:after{top:-21px}
+ .photo-frame{padding:4px 4px 9px}
+}
 .tree-ground{display:none}
 #status{text-align:center;min-height:30px}
 #viewer{
@@ -138,11 +147,10 @@ body{
 
 <script>
 const positions=[
- [7,26],[14,20],[22,14],[31,11],[40,8],[50,7],
- [60,8],[69,11],[78,14],[86,20],[93,26],
- [9,34],[18,29],[28,25],[38,21],[62,21],
- [72,25],[82,29],[91,34],
- [15,42],[27,39],[39,35],[61,35],[73,39],[85,42]
+ [185,310,-6],[300,420,-4],[150,470,-5],
+ [290,610,-3],[370,545,4],[180,620,-4],
+ [850,265,6],[930,385,5],[810,470,4],
+ [760,540,3],[840,690,5],[690,645,4]
 ];
 
 function getPhotoURL(photo){
@@ -178,12 +186,13 @@ async function loadMemories(){
   }
 
   photos.forEach((photo,index)=>{
-   const [left,top]=positions[index%positions.length];
+   const [x,y,tilt]=positions[index%positions.length];
    const extraRows=Math.floor(index/positions.length);
    const card=document.createElement("div");
    card.className="hanging-photo";
-   card.style.left=left+"%";
-   card.style.top=(top+extraRows*9)+"%";
+   card.style.left=(x/1086*100)+"%";
+   card.style.top=(y/1448*100+1.5+extraRows*8)+"%";
+   card.style.setProperty("--tilt",tilt+"deg");
 
    const frame=document.createElement("div");
    frame.className="photo-frame";
