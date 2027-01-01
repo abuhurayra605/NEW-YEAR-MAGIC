@@ -102,18 +102,50 @@ async function readGallery(){
   }
 }
 
-async function saveGallery(data, sha){
-  const body = {
-    message:"Update memory gallery",
-    branch:BRANCH,
-    content:btoa(unescape(encodeURIComponent(JSON.stringify(data,null,2)+"\n")))
-  };
-  if(sha) body.sha=sha;
-  await gh("assets/data/gallery.json",{
-    method:"PUT",
-    headers:{"Content-Type":"application/json"},
-    body:JSON.stringify(body)
-  });
+async function saveGallery(data, sha, removePath=null){
+  let lastError;
+  for(let attempt=1; attempt<=6; attempt++){
+    try{
+      const latest=await readGallery();
+      let photos=latest.data.photos||[];
+
+      if(removePath){
+        photos=photos.filter(p=>p.path!==removePath);
+      }else{
+        const merged=new Map();
+        [...photos,...(data.photos||[])].forEach(p=>{
+          if(p.path) merged.set(p.path,p);
+        });
+        photos=[...merged.values()];
+      }
+
+      const body={
+        message:removePath?"Delete memory photo":"Update memory gallery",
+        branch:BRANCH,
+        content:btoa(unescape(encodeURIComponent(
+          JSON.stringify({photos},null,2)+"\n"
+        )))
+      };
+      if(latest.sha) body.sha=latest.sha;
+
+      await gh("assets/data/gallery.json",{
+        method:"PUT",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify(body)
+      });
+      return;
+    }catch(e){
+      lastError=e;
+      const msg=String(e.message).toLowerCase();
+      if(!msg.includes("sha") &&
+         !msg.includes("conflict") &&
+         !msg.includes("does not match") &&
+         !msg.includes("409") &&
+         !msg.includes("422")) throw e;
+      await new Promise(resolve=>setTimeout(resolve,attempt*1000));
+    }
+  }
+  throw lastError || new Error("Gallery update failed after retries.");
 }
 
 function showDashboard(){
@@ -260,7 +292,7 @@ async function deletePhoto(path){
     });
     const gallery=await readGallery();
     gallery.data.photos=(gallery.data.photos||[]).filter(p=>p.path!==path);
-    await saveGallery(gallery.data,gallery.sha);
+    await saveGallery(gallery.data,gallery.sha,path);
     dashStatus("Photo deleted successfully.");
     await loadGallery();
   }catch(e){dashStatus("Delete error: "+e.message);}
