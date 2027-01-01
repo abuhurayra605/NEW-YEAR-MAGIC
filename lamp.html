@@ -7,176 +7,355 @@
 <title>The Magical Lamp</title>
 <link rel="stylesheet" href="assets/css/experience.css">
 <style>
-body{transition:background 1.5s ease}
-.page{isolation:isolate;transition:background 1.5s ease}
-.page:before{
-content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-opacity:0;transition:opacity 1.5s ease;
-background:
-radial-gradient(ellipse at 50% 45%,#ffcf5966,transparent 48%),
-radial-gradient(ellipse at 12% 75%,#ffb52b33,transparent 40%),
-radial-gradient(ellipse at 88% 70%,#ffb52b33,transparent 40%);
+*{box-sizing:border-box}
+body{
+ overflow:hidden;
+ background:radial-gradient(ellipse at 50% 35%,#142b50,#050b1b 65%,#01040c);
+ transition:background 2s ease;
 }
-.page:after{
-content:"";position:absolute;left:-20%;right:-20%;bottom:-18%;
-height:42%;z-index:-1;pointer-events:none;opacity:0;
-background:radial-gradient(ellipse at center,#ffca5a66,transparent 70%);
-filter:blur(18px);transition:opacity 1.5s ease;
+.page{
+ min-height:100vh;
+ min-height:100dvh;
+ padding:10px;
+ isolation:isolate;
 }
+.content{max-width:650px}
+.eyebrow{margin-bottom:8px}
+h1{margin:8px 0;font-size:clamp(27px,7vw,43px)}
+.intro{font-size:13px}
 .scene{
-width:min(100%,390px);height:390px;position:relative;
-margin:15px auto;isolation:isolate;
+ width:min(100%,430px);
+ height:365px;
+ position:relative;
+ margin:4px auto 0;
+ isolation:isolate;
+ overflow:hidden;
 }
-.scene:before{
-content:"";position:absolute;inset:-100px -90px;
-z-index:-1;opacity:0;pointer-events:none;
-background:radial-gradient(ellipse at 60% 45%,#ffcf5977,transparent 65%);
-filter:blur(12px);transition:opacity 1.5s ease;
+.sky-glow{
+ position:absolute;inset:0;
+ background:radial-gradient(ellipse at 50% 37%,#244a7b55,transparent 65%);
+ transition:all 2s;
 }
-.post{
-position:absolute;width:13px;height:250px;
-background:linear-gradient(90deg,#26364e,#b1c5dc,#24364c);
-bottom:0;left:50%;transform:translateX(-50%);
-border-radius:8px;box-shadow:0 0 15px #448cff55;
-transition:filter 1.5s,box-shadow 1.5s;
+.star{
+ position:absolute;width:3px;height:3px;
+ border-radius:50%;background:#b9d8ff;
+ box-shadow:0 0 9px #75aaff;
+ animation:twinkle 2.5s infinite alternate;
 }
+.star:nth-child(1){left:12%;top:16%}
+.star:nth-child(2){left:26%;top:31%;animation-delay:.7s}
+.star:nth-child(3){left:78%;top:15%;animation-delay:1s}
+.star:nth-child(4){left:89%;top:38%;animation-delay:.3s}
+.star:nth-child(5){left:18%;top:53%;animation-delay:1.3s}
+.star:nth-child(6){left:72%;top:48%;animation-delay:.5s}
+.star:nth-child(7){left:43%;top:12%;animation-delay:1.5s}
+.star:nth-child(8){left:94%;top:68%;animation-delay:.9s}
+@keyframes twinkle{from{opacity:.3}to{opacity:1;transform:scale(1.8)}}
+
+/* distant garden */
+.tree{
+ position:absolute;bottom:27px;width:90px;height:170px;
+ opacity:.65;transition:filter 2s,opacity 2s;
+}
+.tree.left{left:0}
+.tree.right{right:0;transform:scaleX(-1) scale(.85);transform-origin:bottom}
+.tree:before{
+ content:"";position:absolute;bottom:0;left:43px;
+ width:8px;height:95px;
+ background:linear-gradient(90deg,#101e2a,#52604f,#101b27);
+ border-radius:8px;
+}
+.tree:after{
+ content:"";position:absolute;left:3px;top:0;
+ width:83px;height:105px;
+ background:radial-gradient(ellipse at 50% 25%,#263d4c,#142c39 65%,transparent 70%);
+ clip-path:polygon(50% 0,75% 22%,100% 48%,80% 52%,95% 76%,65% 72%,50% 100%,35% 72%,5% 76%,20% 52%,0 48%,25% 22%);
+}
+.ground{
+ position:absolute;bottom:0;left:-10%;width:120%;height:48px;
+ border-radius:50%;
+ background:linear-gradient(180deg,#182b3d,#07101d);
+ border-top:1px solid #49617b66;
+ box-shadow:0 -5px 28px #142f4b55;
+ transition:all 2s;
+}
+.reflection{
+ position:absolute;bottom:12px;left:50%;
+ width:190px;height:28px;transform:translateX(-50%);
+ background:radial-gradient(ellipse,#ffcc6370,transparent 70%);
+ filter:blur(8px);opacity:0;transition:opacity 2s;
+}
+
+/* lamp structure */
+.lamp{
+ position:absolute;left:50%;bottom:25px;
+ width:190px;height:310px;
+ transform:translateX(-50%);
+}
+.base{
+ position:absolute;bottom:0;left:50%;
+ width:88px;height:22px;transform:translateX(-50%);
+ background:linear-gradient(90deg,#26384a,#c1a978,#596476,#202c3c);
+ border:1px solid #b6a47d;border-radius:50% 50% 12px 12px;
+ box-shadow:0 5px 13px #0009;
+}
+.base:before{
+ content:"";position:absolute;left:12px;right:12px;top:-10px;
+ height:13px;border-radius:50%;
+ background:linear-gradient(90deg,#37485a,#e4c58c,#52647b);
+ border:1px solid #d2b985;
+}
+.pole{
+ position:absolute;bottom:15px;left:50%;
+ width:17px;height:222px;transform:translateX(-50%);
+ border-radius:9px 9px 4px 4px;
+ background:linear-gradient(90deg,#172638,#62758a 25%,#d5c29b 48%,#6e8190 70%,#1a293a);
+ box-shadow:inset 0 0 5px #fff5,0 0 12px #0008;
+}
+.pole:before,.pole:after{
+ content:"";position:absolute;left:-5px;width:27px;height:8px;
+ border-radius:5px;
+ background:linear-gradient(90deg,#27384a,#d7bc87,#39485a);
+}
+.pole:before{top:20px}
+.pole:after{bottom:20px}
 .arm{
-position:absolute;width:115px;height:12px;background:#a6bdd8;
-top:80px;left:calc(50% - 5px);border-radius:10px;
-transition:filter 1.5s;
+ position:absolute;left:50%;top:34px;
+ width:135px;height:52px;
+ border-top:9px solid #9caaae;
+ border-right:9px solid #9caaae;
+ border-radius:0 45px 0 0;
+ filter:drop-shadow(0 2px 3px #0009);
 }
-.head{
-position:absolute;width:80px;height:45px;top:85px;
-left:calc(50% + 65px);background:#334a68;
-border:3px solid #9bb8d7;border-radius:50% 50% 12px 12px;
-transition:all 1s;
+.arm:after{
+ content:"";position:absolute;right:-13px;top:-13px;
+ width:16px;height:16px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff0bf,#b49b6f 65%,#374253);
 }
-.bulb{
-position:absolute;width:25px;height:25px;border-radius:50%;
-background:#52647d;top:119px;left:calc(50% + 93px);
-transition:all 1s;
+.crown{
+ position:absolute;left:50%;top:0;
+ width:25px;height:25px;transform:translateX(-50%);
+ border-radius:50% 50% 35% 35%;
+ background:linear-gradient(90deg,#5c6d7d,#f3d49a,#58687a);
+ z-index:4;
+}
+.crown:before{
+ content:"";position:absolute;left:9px;top:-11px;
+ width:7px;height:14px;border-radius:80% 80% 20% 20%;
+ background:#d9bd82;
+}
+.lantern{
+ position:absolute;left:50%;top:28px;
+ width:92px;height:105px;transform:translateX(-50%);
+ z-index:5;
+}
+.cap{
+ position:absolute;top:0;left:0;width:92px;height:18px;
+ background:linear-gradient(180deg,#e0c58f,#596a7c 45%,#26384a);
+ clip-path:polygon(0 75%,15% 0,85% 0,100% 75%,50% 100%);
+ filter:drop-shadow(0 3px 3px #0009);
+}
+.glass{
+ position:absolute;top:14px;left:10px;
+ width:72px;height:75px;
+ border:3px solid #a8b9b9;
+ border-top:0;border-bottom:0;
+ background:linear-gradient(90deg,#182c4266,#9bc6dc22,#172b4166);
+ clip-path:polygon(8% 0,92% 0,100% 100%,0 100%);
+ transition:all 1.5s;
+}
+.glass:before,.glass:after{
+ content:"";position:absolute;top:0;bottom:0;width:3px;
+ background:#d1d3b4;
+}
+.glass:before{left:17px}
+.glass:after{right:17px}
+.filament{
+ position:absolute;top:34px;left:50%;
+ width:19px;height:30px;transform:translateX(-50%);
+ border:2px solid #8293a0;border-top:0;
+ border-radius:0 0 50% 50%;
+ transition:all 1s;
+}
+.filament:after{
+ content:"";position:absolute;left:6px;top:3px;
+ width:3px;height:24px;
+ background:#9daab1;border-radius:3px;
+}
+.lantern-bottom{
+ position:absolute;bottom:0;left:5px;
+ width:82px;height:18px;
+ background:linear-gradient(90deg,#27394c,#d2b681,#35475a);
+ clip-path:polygon(0 0,100% 0,84% 100%,16% 100%);
+}
+.lantern-bottom:after{
+ content:"";position:absolute;left:37px;bottom:-2px;
+ width:8px;height:8px;border-radius:50%;
+ background:#e0c18a;
+}
+.rays{
+ position:absolute;left:50%;top:65px;
+ width:350px;height:300px;
+ transform:translateX(-50%);
+ background:repeating-conic-gradient(from 0deg at 50% 0%,#ffcf5830 0deg,#ffcf5800 7deg,#ffcf5830 13deg);
+ mask-image:radial-gradient(ellipse at 50% 0%,black,transparent 72%);
+ opacity:0;transition:opacity 2s;
+ pointer-events:none;
 }
 .cord{
-position:absolute;top:125px;left:calc(50% + 32px);
-height:115px;width:4px;background:#e4d9bd;
-touch-action:none;cursor:grab;z-index:10;
+ position:absolute;left:50%;top:122px;
+ width:38px;height:105px;
+ transform:translateX(-50%);
+ z-index:8;cursor:grab;touch-action:none;
+ display:flex;justify-content:center;
 }
-.pull{
-position:absolute;bottom:-9px;left:-9px;width:22px;height:22px;
-border-radius:50%;background:#f3d18a;border:2px solid white;
-box-shadow:0 0 10px #ffdc9a;
+.cord-line{
+ position:absolute;top:0;width:3px;height:88px;
+ background:linear-gradient(90deg,#685b48,#f0dfb9,#8d785a);
+ border-radius:4px;
 }
-.light .bulb{
-background:#fffbd0;
-box-shadow:0 0 25px 15px #fff0a0,0 0 75px 45px #ffd45a,
-0 0 150px 85px #ffb52b88;
+.handle{
+ position:absolute;bottom:0;width:19px;height:19px;
+ border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff0be,#d5a85d 55%,#75512e);
+ border:2px solid #f6e5bc;
+ box-shadow:0 0 12px #e9bd70;
 }
-.light .head{
-background:#ffe7a0;border-color:#fff3c4;
-box-shadow:0 0 25px #ffc94b,0 0 65px #ffbd4266;
+.cord:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:20px}
+.instruction{font-size:12px;margin-top:-2px}
+#lit{font-size:14px;margin-top:4px}
+
+/* ignition */
+.page.lit{
+ background:radial-gradient(ellipse at 50% 35%,#71512a,#1b3552 55%,#050817);
 }
-.light .post,.light .arm{
-filter:brightness(1.6);
-box-shadow:0 0 25px #ffd16b88;
+.page.lit .sky-glow{
+ background:radial-gradient(ellipse at 50% 35%,#ffcf6380,transparent 72%);
 }
-.light:after{
-content:"";position:absolute;top:100px;left:50%;
-width:320px;height:320px;transform:translateX(-10%);
-background:radial-gradient(circle,#ffda7577,transparent 70%);
-pointer-events:none;z-index:-1;
+.page.lit .rays{opacity:1;animation:raysPulse 3s ease-in-out infinite alternate}
+.page.lit .filament{
+ border-color:#fff0a1;
+ box-shadow:0 0 18px #ffe18a;
 }
-.page.lit:before,.page.lit:after,.page.lit .scene:before{opacity:1}
-body:has(.page.lit){
-background:radial-gradient(ellipse at 50% 35%,#5b431d,#14254a 55%,#050817);
+.page.lit .filament:after{
+ background:#fff4b0;box-shadow:0 0 15px 5px #ffca52;
 }
-.page.lit .content{animation:sceneReveal 1.4s ease both}
-.page.lit .eyebrow,.page.lit h1,.page.lit p{
-transition:text-shadow 1.3s,color 1.3s;
+.page.lit .glass{
+ background:linear-gradient(90deg,#ffce5b55,#fff4bd77,#ffce5b55);
+ box-shadow:0 0 35px 12px #ffc64b77,inset 0 0 22px #fff1a5;
 }
-.page.lit h1{ text-shadow:0 0 20px #ffcb63,0 0 45px #ffad36}
-.page.lit .glow{color:#ffe5a1;text-shadow:0 0 18px #ffca54,0 0 35px #ff9f28}
-.fireflies{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
-.fireflies i{
-position:absolute;width:5px;height:5px;border-radius:50%;
-background:#fff0a0;opacity:0;box-shadow:0 0 12px 4px #ffc64c;
+.page.lit .tree{filter:brightness(2.3) sepia(.35);opacity:1}
+.page.lit .ground{
+ background:linear-gradient(180deg,#55452b,#152033);
+ box-shadow:0 -8px 35px #ffc65b66;
 }
-.page.lit .fireflies i{animation:fly 3s ease-in-out infinite}
-.fireflies i:nth-child(1){left:12%;top:35%;animation-delay:.1s}
-.fireflies i:nth-child(2){left:25%;top:65%;animation-delay:.7s}
-.fireflies i:nth-child(3){left:80%;top:30%;animation-delay:.4s}
-.fireflies i:nth-child(4){left:90%;top:58%;animation-delay:1s}
-.fireflies i:nth-child(5){left:8%;top:78%;animation-delay:1.3s}
-.fireflies i:nth-child(6){left:68%;top:75%;animation-delay:.5s}
-.fireflies i:nth-child(7){left:42%;top:25%;animation-delay:1.5s}
-.fireflies i:nth-child(8){left:55%;top:85%;animation-delay:.9s}
-@keyframes fly{
-0%,100%{opacity:.15;transform:translate(0,0) scale(.7)}
-50%{opacity:1;transform:translate(12px,-22px) scale(1.5)}
-}
-@keyframes sceneReveal{
-0%{filter:brightness(.8)}
-100%{filter:brightness(1.12)}
-}
+.page.lit .reflection{opacity:1;animation:reflect 2s ease-in-out infinite alternate}
+.page.lit .pole{filter:brightness(1.5)}
+.page.lit .arm{filter:brightness(1.8) drop-shadow(0 0 12px #ffd16b)}
+.page.lit .crown{filter:brightness(1.5)}
+.page.lit h1{color:#fff1c4;text-shadow:0 0 18px #ffc54b,0 0 42px #ff9f30}
+.page.lit .glow{color:#ffe8ad;text-shadow:0 0 15px #ffc54b,0 0 35px #ff9d32}
+.page.lit .star{background:#fff3bc;box-shadow:0 0 13px 4px #ffd36a;animation:twinkle .6s infinite alternate}
+.page.lit .lantern{filter:drop-shadow(0 0 20px #ffc64b)}
+@keyframes raysPulse{from{filter:brightness(.8);opacity:.7}to{filter:brightness(1.5);opacity:1}}
+@keyframes reflect{from{transform:translateX(-50%) scaleX(.8);opacity:.5}to{transform:translateX(-50%) scaleX(1.2);opacity:1}}
 @media(max-width:600px){
-.scene{height: min(390px,42dvh);min-height:230px;transform:scale(.88);transform-origin:top center;margin-bottom:-35px}
+ .scene{height: min(365px,42dvh);min-height:250px}
+ .lamp{transform:translateX(-50%) scale(.91);transform-origin:bottom center}
+ .tree.left{transform:scale(.78);transform-origin:bottom left}
+ .tree.right{transform:scaleX(-1) scale(.7);transform-origin:bottom right}
+}
+@media(max-height:650px){
+ .scene{height:280px}
+ .lamp{transform:translateX(-50%) scale(.78);transform-origin:bottom center}
+ .eyebrow{margin-bottom:4px}
+ h1{margin:5px 0}
 }
 @media(prefers-reduced-motion:reduce){
-*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+ *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
 }
 </style>
 </head>
 <body>
 <main class="page" id="page">
-<div class="fireflies" aria-hidden="true">
-<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-</div>
 <div class="content">
-<div class="eyebrow">✦ MAKE A WISH ✦</div>
-<h1>The Magical <span class="glow">Lamp</span></h1>
-<p>Pull the little cord and let your wish light up the night.</p>
+<div class="eyebrow">✦ A LITTLE MAGIC IN THE NIGHT ✦</div>
+<h1>The Royal <span class="glow">Wish Lamp</span></h1>
+<p class="intro">Pull the golden cord and awaken the light.</p>
+
 <div class="scene" id="scene">
-<div class="post"></div><div class="arm"></div>
-<div class="head"></div><div class="bulb"></div>
-<div class="cord" id="cord"><div class="pull"></div></div>
+<div class="sky-glow"></div>
+<div class="star"></div><div class="star"></div>
+<div class="star"></div><div class="star"></div>
+<div class="star"></div><div class="star"></div>
+<div class="star"></div><div class="star"></div>
+<div class="tree left"></div><div class="tree right"></div>
+<div class="rays"></div>
+<div class="lamp">
+<div class="base"></div>
+<div class="pole"></div>
+<div class="arm"></div>
+<div class="crown"></div>
+<div class="lantern">
+<div class="cap"></div>
+<div class="glass"><div class="filament"></div></div>
+<div class="lantern-bottom"></div>
 </div>
-<p id="instruction">↓ Pull the hanging cord down ↓</p>
-<p id="lit" class="glow hidden">Your wish is now shining bright ✨</p>
+<div class="cord" id="cord" role="button" tabindex="0" aria-label="Pull the lamp cord">
+<div class="cord-line"></div><div class="handle"></div>
+</div>
+</div>
+<div class="reflection"></div>
+<div class="ground"></div>
+</div>
+
+<p class="instruction" id="instruction">↓ PULL THE GOLDEN CORD DOWN ↓</p>
+<p id="lit" class="glow hidden">✦ YOUR WISH HAS AWAKENED ✦</p>
 </div>
 </main>
 <script>
 const cord=document.getElementById('cord');
-const scene=document.getElementById('scene');
 const page=document.getElementById('page');
 let start=0,drag=false,done=false;
+
 function begin(e){
-if(done)return;
-drag=true;start=e.clientY;
-cord.setPointerCapture(e.pointerId);
+ if(done)return;
+ drag=true;
+ start=e.clientY;
+ if(e.pointerId!==undefined && cord.setPointerCapture){
+  try{cord.setPointerCapture(e.pointerId)}catch(_){}
+ }
 }
 function move(e){
-if(!drag||done)return;
-const d=e.clientY-start;
-cord.style.transform=`translateY(${Math.max(0,Math.min(d,100))}px)`;
-if(d>65)ignite();
+ if(!drag||done)return;
+ const distance=e.clientY-start;
+ cord.style.transform=`translateX(-50%) translateY(${Math.max(0,Math.min(distance,100))}px)`;
+ if(distance>55)ignite();
 }
 function end(){
-drag=false;
-if(!done)cord.style.transform='';
+ drag=false;
+ if(!done)cord.style.transform='translateX(-50%)';
 }
 function ignite(){
-if(done)return;
-done=true;drag=false;
-scene.classList.add('light');
-page.classList.add('lit');
-document.getElementById('instruction').classList.add('hidden');
-document.getElementById('lit').classList.remove('hidden');
-cord.style.transform='translateY(65px)';
-setTimeout(()=>location.href='tree.html',4000);
+ if(done)return;
+ done=true;
+ drag=false;
+ page.classList.add('lit');
+ document.getElementById('instruction').classList.add('hidden');
+ document.getElementById('lit').classList.remove('hidden');
+ cord.style.transform='translateX(-50%) translateY(55px)';
+ setTimeout(()=>location.href='tree.html',4000);
 }
 cord.addEventListener('pointerdown',begin);
 cord.addEventListener('pointermove',move);
 cord.addEventListener('pointerup',end);
 cord.addEventListener('pointercancel',end);
+cord.addEventListener('keydown',e=>{
+ if(done)return;
+ if(e.key==='Enter'||e.key===' '){
+  e.preventDefault();ignite();
+ }
+});
 </script>
 </body>
 </html>
