@@ -20,37 +20,57 @@ const counter=document.getElementById("counter");
 const prev=document.getElementById("prev");
 const next=document.getElementById("next");
 const finish=document.getElementById("finish");
-let index=0, locked=false, startX=0;
+
+let index=0,locked=false,startX=0;
 
 function render(){
- const n=notes[index];
- title.textContent=n[0];bn.textContent=n[1];en.textContent=n[2];
- number.textContent=String(index+1).padStart(2,"0")+" / 10";
- counter.textContent=(index+1)+" of 10";
- prev.disabled=index===0;
- next.hidden=index===notes.length-1;
- finish.hidden=index!==notes.length-1;
+  const n=notes[index];
+  title.textContent=n[0];
+  bn.textContent=n[1];
+  en.textContent=n[2];
+  number.textContent=String(index+1).padStart(2,"0")+" / 10";
+  counter.textContent=(index+1)+" of 10";
+  prev.disabled=index===0;
+  next.hidden=index===notes.length-1;
+  finish.hidden=index!==notes.length-1;
 }
+
 function turn(step){
- if(locked)return;
- const target=index+step;
- if(target<0||target>=notes.length)return;
- locked=true;
- paper.classList.add("turn");
- setTimeout(()=>{
-   index=target;render();paper.classList.remove("turn");
-   setTimeout(()=>locked=false,180);
- },230);
+  if(locked)return;
+
+  const target=index+step;
+  if(target<0||target>=notes.length)return;
+
+  locked=true;
+  paper.classList.remove("turn-next","turn-prev");
+  paper.classList.add(step>0?"turn-next":"turn-prev");
+
+  setTimeout(()=>{
+    index=target;
+    render();
+
+    setTimeout(()=>{
+      paper.classList.remove("turn-next","turn-prev");
+      locked=false;
+    },260);
+  },240);
 }
+
 prev.addEventListener("click",()=>turn(-1));
 next.addEventListener("click",()=>turn(1));
-paper.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX},{passive:true});
-paper.addEventListener("touchend",e=>{
- const dx=e.changedTouches[0].clientX-startX;
- if(Math.abs(dx)>45)turn(dx<0?1:-1);
+
+paper.addEventListener("touchstart",e=>{
+  startX=e.changedTouches[0].clientX;
 },{passive:true});
+
+paper.addEventListener("touchend",e=>{
+  const dx=e.changedTouches[0].clientX-startX;
+  if(Math.abs(dx)>45)turn(dx<0?1:-1);
+},{passive:true});
+
 document.addEventListener("keydown",e=>{
- if(e.key==="ArrowRight")turn(1);
- if(e.key==="ArrowLeft")turn(-1);
+  if(e.key==="ArrowRight")turn(1);
+  if(e.key==="ArrowLeft")turn(-1);
 });
+
 render();
