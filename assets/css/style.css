@@ -231,3 +231,122 @@ button:hover {
     letter-spacing: 2px;
   }
 }
+
+
+/* ===== MAGICAL PORTAL START BUTTON ===== */
+#startBtn {
+    position: relative;
+    isolation: isolate;
+    overflow: visible;
+    z-index: 1;
+    min-width: 245px;
+    padding: 17px 27px;
+    border: 1px solid rgba(143,210,255,.95);
+    border-radius: 60px;
+    background: linear-gradient(115deg,#063b91,#087be8,#172c80,#0753bd);
+    background-size: 250% 250%;
+    box-shadow:
+        0 0 12px #168bff,
+        0 0 28px #087bff99,
+        inset 0 0 16px #8bd8ff44;
+    animation: portalColor 5s ease infinite, portalFloat 3s ease-in-out infinite;
+}
+
+#startBtn::before {
+    content: "";
+    position: absolute;
+    inset: -9px;
+    border: 1px solid rgba(110,190,255,.7);
+    border-radius: 70px;
+    box-shadow: 0 0 16px #168bff88, inset 0 0 12px #168bff55;
+    z-index: -1;
+    animation: portalRing 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+#startBtn::after {
+    content: "✦  ·  ✧  ·  ✦";
+    position: absolute;
+    inset: -27px -18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #ffe6a1;
+    font-size: 13px;
+    text-shadow: 0 0 12px #ffce62, 0 0 22px #168bff;
+    z-index: -1;
+    pointer-events: none;
+    animation: portalSparkle 2.5s ease-in-out infinite alternate;
+}
+
+#startBtn span {
+    position: relative;
+    z-index: 2;
+}
+
+#startBtn .arrow {
+    display: inline-block;
+    color: #ffe5a0;
+    text-shadow: 0 0 12px #ffd36b;
+    animation: arrowPulse 1.2s ease-in-out infinite;
+}
+
+#startBtn:hover:not(:disabled) {
+    transform: translateY(-4px) scale(1.045);
+    box-shadow: 0 0 25px #168bff, 0 0 55px #087bffbb;
+}
+
+#startBtn:active:not(:disabled) {
+    transform: scale(.96);
+}
+
+#startBtn:disabled {
+    opacity: .85;
+    cursor: wait;
+    animation: portalExit .8s ease forwards;
+}
+
+@keyframes portalColor {
+    0%,100% {background-position:0% 50%}
+    50% {background-position:100% 50%}
+}
+
+@keyframes portalFloat {
+    0%,100% {filter:brightness(1)}
+    50% {filter:brightness(1.25)}
+}
+
+@keyframes portalRing {
+    0%,100% {transform:scale(.98);opacity:.45}
+    50% {transform:scale(1.08);opacity:1}
+}
+
+@keyframes portalSparkle {
+    from {opacity:.45;transform:scale(.92)}
+    to {opacity:1;transform:scale(1.06)}
+}
+
+@keyframes arrowPulse {
+    0%,100% {transform:translateX(0)}
+    50% {transform:translateX(5px)}
+}
+
+@keyframes portalExit {
+    to {filter:brightness(2);box-shadow:0 0 70px #40baff}
+}
+
+@media (max-width:700px) {
+    #startBtn {
+        min-width:225px;
+        padding:14px 20px;
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    #startBtn,
+    #startBtn::before,
+    #startBtn::after,
+    #startBtn .arrow {
+        animation:none !important;
+    }
+}
