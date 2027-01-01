@@ -235,10 +235,10 @@ img,canvas,video,svg{
   /* Lamp: preserve pull interaction */
   .scene {
     width:100%;
-    height:min(270px,34dvh);
-    max-height:270px;
+    height:min(420px,48dvh);
+    max-height:48dvh;
     margin:5px auto;
-    transform:scale(.78);
+    transform:none;
     transform-origin:center center;
   }
 
