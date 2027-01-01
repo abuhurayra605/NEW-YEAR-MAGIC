@@ -309,12 +309,22 @@ async function loadMemories(){
 
    const img=document.createElement("img");
    const src=getPhotoURL(photo);
-   img.src=src;
+   const thumbSrc=src.replace(
+    /^assets\/photos\//,
+    "assets/photo-thumbs/"
+   ).replace(/\.(jpe?g|png)$/i,".webp");
+
+   img.src=thumbSrc;
    img.alt=photo.name||"Beautiful memory";
    img.loading="lazy";
+   img.decoding="async";
 
    img.onerror=()=>{
-    card.remove();
+    if(img.src!==new URL(src,location.href).href){
+     img.src=src;
+    }else{
+     card.remove();
+    }
    };
 
    img.onclick=()=>{
