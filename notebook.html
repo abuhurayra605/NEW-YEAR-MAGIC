@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050817">
+<title>Our Little Memory Book</title>
+<link rel="stylesheet" href="assets/css/notebook.css">
+</head>
+<body>
+<div class="stars"></div>
+<main class="book-screen">
+  <div class="top-label">✦ OUR LITTLE WORLD ✦</div>
+  <h1>Our Little <span>Memory Book</span></h1>
+  <p class="subtitle">Every page holds a little piece of magic.</p>
+
+  <section class="book" aria-live="polite">
+    <div class="book-spine"></div>
+    <article class="paper" id="paper">
+      <div class="paper-inner">
+        <div class="page-top">A LITTLE NOTE FOR YOU</div>
+        <div class="page-number" id="pageNumber">01 / 10</div>
+        <div class="ornament">✧ ❦ ✧</div>
+        <h2 id="noteTitle">A Beautiful Beginning</h2>
+        <div class="note-line"></div>
+        <p class="note-bn" id="noteBn"></p>
+        <p class="note-en" id="noteEn"></p>
+        <div class="page-heart">♡</div>
+        <div class="page-footer">MADE WITH WARM WISHES</div>
+      </div>
+    </article>
+  </section>
+
+  <div class="controls">
+    <button id="prev" class="nav-btn" type="button">← PREVIOUS</button>
+    <span id="counter">1 of 10</span>
+    <button id="next" class="nav-btn" type="button">NEXT →</button>
+  </div>
+  <p class="swipe-hint">Swipe or tap the arrows to turn the pages</p>
+  <a class="finish-btn" id="finish" href="final.html" hidden>OPEN THE FINAL SURPRISE ✨</a>
+</main>
+<script src="assets/js/notebook.js"></script>
+</body>
+</html>
