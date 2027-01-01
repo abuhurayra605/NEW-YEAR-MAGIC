@@ -16,39 +16,10 @@ body{
 .page{padding:18px 12px 35px;overflow:hidden}
 .content{max-width:1200px!important;width:100%}
 .tree-intro{text-align:center;margin-bottom:12px}
-.tree-stage{
- position:relative;width:100%;max-width:1200px;
- height:790px;margin:10px auto 25px;
- overflow:hidden;isolation:isolate;
- background:
-  radial-gradient(ellipse at 50% 57%,#07558b 0%,#073052 30%,#031323 62%,#000 100%);
-}
-.tree-stage:before{
- content:"";position:absolute;z-index:0;pointer-events:none;
- inset:0;
- background:
-  repeating-conic-gradient(from 250deg at 50% 61%,
-   transparent 0deg 5deg,#19aaff20 6deg 7deg,
-   transparent 8deg 13deg),
-  radial-gradient(ellipse at 50% 59%,#16aaff66 0%,#0875c633 32%,transparent 70%);
- filter:blur(5px);
-}
-.tree-stage:after{
- content:"";position:absolute;z-index:2;pointer-events:none;
- left:-15%;right:-15%;bottom:-1%;height:19%;
- background:
-  linear-gradient(180deg,transparent,#06101c99),
-  repeating-linear-gradient(90deg,transparent 0 105px,#48baff20 106px 108px),
-  repeating-linear-gradient(0deg,transparent 0 45px,#48baff18 46px 48px);
- transform:perspective(300px) rotateX(17deg);
- transform-origin:bottom;
- border-top:1px solid #48baff22;
-}
-.tree-svg{
- position:absolute;inset:0;width:100%;height:100%;
- overflow:visible;z-index:1;
- filter:drop-shadow(0 0 13px #087bff55);
-}
+.tree-stage{position:relative;width:100%;max-width:1086px;aspect-ratio:1086/1448;height:auto;margin:10px auto 25px;overflow:hidden;isolation:isolate;background:#000}
+.tree-stage:before{display:none}
+.tree-stage:after{display:none}
+.tree-art{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:1}
 .tree-svg path{
  fill:none;stroke-linecap:round;stroke-linejoin:round;
 }
@@ -94,11 +65,7 @@ body{
  border-radius:2px;cursor:pointer;
 }
 .photo-frame:hover{box-shadow:0 0 28px #168cff}
-.tree-ground{
- position:absolute;z-index:2;bottom:5%;left:50%;
- transform:translateX(-50%);width:65%;height:45px;
- border-radius:50%;background:#168cff88;filter:blur(27px);
-}
+.tree-ground{display:none}
 #status{text-align:center;min-height:30px}
 #viewer{
  position:fixed;inset:0;z-index:99;background:#020611f2;
@@ -119,7 +86,7 @@ body{
  50%{transform:translate(-50%,-7px) rotate(2deg)}
 }
 @media(max-width:700px){
- .tree-stage{height:620px;margin-top:5px}
+ .tree-stage{height:auto;margin-top:5px}
  .hanging-photo{width:65px;height:88px}
  .hanging-photo:before{height:18px;top:-17px}
  .photo-frame{padding:4px 4px 10px}
@@ -134,7 +101,7 @@ body{
  .roots{stroke-width:19}
 }
 @media(max-width:390px){
- .tree-stage{height:570px}
+ .tree-stage{height:auto}
  .hanging-photo{width:58px;height:80px}
 }
 
@@ -154,95 +121,7 @@ body{
   <div id="status" class="glow">Growing our memory tree...</div>
 
   <section class="tree-stage" aria-label="Memory tree with hanging photographs">
-   <svg class="tree-svg" viewBox="0 0 900 780" preserveAspectRatio="none">
-<defs>
- <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
-  <stop offset="0" stop-color="#171411"/>
-  <stop offset=".2" stop-color="#493526"/>
-  <stop offset=".48" stop-color="#806044"/>
-  <stop offset=".7" stop-color="#493222"/>
-  <stop offset="1" stop-color="#171310"/>
- </linearGradient>
- <linearGradient id="branchWood" x1="0" y1="0" x2="1" y2="1">
-  <stop offset="0" stop-color="#211a15"/>
-  <stop offset=".48" stop-color="#705039"/>
-  <stop offset="1" stop-color="#302219"/>
- </linearGradient>
-</defs>
-
-<!-- Deep central trunk -->
-<path class="trunk-outline" d="M450 755 C420 690 430 635 440 580 C450 525 430 480 450 430 C470 375 455 320 450 270 C445 220 450 180 450 145"/>
-<path class="trunk" d="M450 755 C420 690 430 635 440 580 C450 525 430 480 450 430 C470 375 455 320 450 270 C445 220 450 180 450 145"/>
-<path class="trunk-light" d="M438 710 C448 640 445 570 456 510 C462 440 452 350 459 280"/>
-
-<!-- Main left limbs -->
-<path class="branch-outline" d="M448 520 C380 480 330 435 270 405 C205 372 145 355 55 350"/>
-<path class="branch" d="M448 520 C380 480 330 435 270 405 C205 372 145 355 55 350"/>
-<path class="branch-outline" d="M445 450 C380 400 330 350 275 315 C215 280 165 260 95 245"/>
-<path class="branch" d="M445 450 C380 400 330 350 275 315 C215 280 165 260 95 245"/>
-<path class="branch-outline" d="M447 365 C390 315 355 270 315 220 C280 175 245 150 195 125"/>
-<path class="branch" d="M447 365 C390 315 355 270 315 220 C280 175 245 150 195 125"/>
-<path class="branch-outline" d="M450 300 C410 250 390 205 370 155 C355 120 330 95 300 75"/>
-<path class="branch" d="M450 300 C410 250 390 205 370 155 C355 120 330 95 300 75"/>
-
-<!-- Main right limbs -->
-<path class="branch-outline" d="M452 520 C520 480 570 435 630 405 C695 372 755 355 845 350"/>
-<path class="branch" d="M452 520 C520 480 570 435 630 405 C695 372 755 355 845 350"/>
-<path class="branch-outline" d="M455 450 C520 400 570 350 625 315 C685 280 735 260 805 245"/>
-<path class="branch" d="M455 450 C520 400 570 350 625 315 C685 280 735 260 805 245"/>
-<path class="branch-outline" d="M453 365 C510 315 545 270 585 220 C620 175 655 150 705 125"/>
-<path class="branch" d="M453 365 C510 315 545 270 585 220 C620 175 655 150 705 125"/>
-<path class="branch-outline" d="M450 300 C490 250 510 205 530 155 C545 120 570 95 600 75"/>
-<path class="branch" d="M450 300 C490 250 510 205 530 155 C545 120 570 95 600 75"/>
-
-<!-- Dense secondary branches left -->
-<path class="small-outline" d="M300 420 Q245 370 205 320 Q175 285 155 245"/>
-<path class="small-branch" d="M300 420 Q245 370 205 320 Q175 285 155 245"/>
-<path class="small-outline" d="M250 395 Q205 385 155 390 Q110 390 70 375"/>
-<path class="small-branch" d="M250 395 Q205 385 155 390 Q110 390 70 375"/>
-<path class="small-outline" d="M275 315 Q230 270 220 215 Q215 180 225 145"/>
-<path class="small-branch" d="M275 315 Q230 270 220 215 Q215 180 225 145"/>
-<path class="small-outline" d="M355 265 Q315 225 300 180 Q290 145 295 110"/>
-<path class="small-branch" d="M355 265 Q315 225 300 180 Q290 145 295 110"/>
-<path class="small-outline" d="M190 365 Q145 330 115 295 Q95 265 90 225"/>
-<path class="small-branch" d="M190 365 Q145 330 115 295 Q95 265 90 225"/>
-<path class="small-outline" d="M150 355 Q115 345 85 320 Q60 295 48 265"/>
-<path class="small-branch" d="M150 355 Q115 345 85 320 Q60 295 48 265"/>
-
-<!-- Dense secondary branches right -->
-<path class="small-outline" d="M600 420 Q655 370 695 320 Q725 285 745 245"/>
-<path class="small-branch" d="M600 420 Q655 370 695 320 Q725 285 745 245"/>
-<path class="small-outline" d="M650 395 Q695 385 745 390 Q790 390 830 375"/>
-<path class="small-branch" d="M650 395 Q695 385 745 390 Q790 390 830 375"/>
-<path class="small-outline" d="M625 315 Q670 270 680 215 Q685 180 675 145"/>
-<path class="small-branch" d="M625 315 Q670 270 680 215 Q685 180 675 145"/>
-<path class="small-outline" d="M545 265 Q585 225 600 180 Q610 145 605 110"/>
-<path class="small-branch" d="M545 265 Q585 225 600 180 Q610 145 605 110"/>
-<path class="small-outline" d="M710 365 Q755 330 785 295 Q805 265 810 225"/>
-<path class="small-branch" d="M710 365 Q755 330 785 295 Q805 265 810 225"/>
-<path class="small-outline" d="M750 355 Q785 345 815 320 Q840 295 852 265"/>
-<path class="small-branch" d="M750 355 Q785 345 815 320 Q840 295 852 265"/>
-
-<!-- Fine twigs spread across the crown -->
-<path class="twig" d="M155 245 Q120 215 115 175 M115 175 Q95 150 98 120 M205 320 Q170 295 165 260"/>
-<path class="twig" d="M70 375 Q45 345 35 315 M85 320 Q55 300 42 270 M95 245 Q75 215 80 185"/>
-<path class="twig" d="M225 145 Q205 115 210 80 M295 110 Q280 80 285 48 M300 180 Q270 155 260 125"/>
-<path class="twig" d="M745 245 Q780 215 785 175 M785 175 Q805 150 802 120 M695 320 Q730 295 735 260"/>
-<path class="twig" d="M830 375 Q855 345 865 315 M815 320 Q845 300 858 270 M805 245 Q825 215 820 185"/>
-<path class="twig" d="M675 145 Q695 115 690 80 M605 110 Q620 80 615 48 M600 180 Q630 155 640 125"/>
-<path class="twig" d="M370 155 Q350 125 355 95 M530 155 Q550 125 545 95"/>
-<path class="twig" d="M155 390 Q120 405 95 430 M745 390 Q780 405 805 430"/>
-
-<!-- Natural exposed roots -->
-<path class="roots-outline" d="M450 690 C420 730 380 745 325 748 Q285 750 255 770"/>
-<path class="roots" d="M450 690 C420 730 380 745 325 748 Q285 750 255 770"/>
-<path class="roots-outline" d="M450 690 C480 730 520 745 575 748 Q615 750 645 770"/>
-<path class="roots" d="M450 690 C480 730 520 745 575 748 Q615 750 645 770"/>
-<path class="roots-outline" d="M445 700 Q415 755 390 775"/>
-<path class="roots" d="M445 700 Q415 755 390 775"/>
-<path class="roots-outline" d="M455 700 Q485 755 510 775"/>
-<path class="roots" d="M455 700 Q485 755 510 775"/>
-</svg>
+   <canvas id="c" class="tree-art" width="1086" height="1448"></canvas>
 
    <div class="photo-layer" id="photoLayer"></div>
    <div class="tree-ground"></div>
@@ -259,9 +138,11 @@ body{
 
 <script>
 const positions=[
- [7,38],[14,27],[22,19],[31,13],[40,10],[50,8],[60,10],[69,13],[78,19],[86,27],[93,38],
- [10,50],[20,42],[30,34],[40,27],[60,27],[70,34],[80,42],[90,50],
- [17,59],[29,52],[40,46],[50,40],[60,46],[71,52],[83,59]
+ [7,26],[14,20],[22,14],[31,11],[40,8],[50,7],
+ [60,8],[69,11],[78,14],[86,20],[93,26],
+ [9,34],[18,29],[28,25],[38,21],[62,21],
+ [72,25],[82,29],[91,34],
+ [15,42],[27,39],[39,35],[61,35],[73,39],[85,42]
 ];
 
 function getPhotoURL(photo){
@@ -343,6 +224,185 @@ document.getElementById("closeViewer").addEventListener("click",e=>{
 });
 
 loadMemories();
+</script>
+<!-- BLUE_GLOW_CANVAS_ART -->
+<script>
+
+const g = document.getElementById('c').getContext('2d');
+let s = 7;
+const R = (a=0,b=1) => a + (b-a) * ((s = s*16807 % 2147483647) / 2147483647);
+
+function line(x1,y1,x2,y2,c,w){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()}
+function glow(x,y,rx,ry,c){
+  g.save();g.translate(x,y);g.scale(rx,ry);
+  const q=g.createRadialGradient(0,0,0,0,0,1);
+  q.addColorStop(0,c);q.addColorStop(1,'rgba(0,40,160,0)');
+  g.fillStyle=q;g.fillRect(-1,-1,2,2);g.restore();
+}
+
+// পটভূমি আর আলোর রশ্মি
+g.fillStyle='#01030c';g.fillRect(0,0,1086,1448);
+glow(550,700,620,640,'rgba(0,90,255,.9)');
+glow(550,760,330,420,'rgba(0,190,255,.85)');
+g.globalCompositeOperation='lighter';
+g.filter='blur(7px)';
+for(let i=0;i<46;i++){
+  const a=i/46*Math.PI*2+R(-.06,.06), w=R(.008,.03), L=R(600,900);
+  const q=g.createRadialGradient(550,760,60,550,760,L);
+  q.addColorStop(0,'rgba(20,130,255,.5)');q.addColorStop(1,'rgba(0,60,220,0)');
+  g.fillStyle=q;g.beginPath();g.moveTo(550,760);
+  g.arc(550,760,L,a-w,a+w);g.fill();
+}
+g.filter='none';g.globalCompositeOperation='source-over';
+
+// মেঝে
+let f=g.createLinearGradient(0,1150,0,1448);
+f.addColorStop(0,'#02103a');f.addColorStop(1,'#010309');
+g.fillStyle=f;g.fillRect(0,1165,1086,283);
+for(let i=-14;i<=14;i++) line(543+i*55,1165,543+i*190,1448,'rgba(30,110,255,.35)',1.2);
+[1168,1180,1196,1216,1241,1272,1312,1365,1432].forEach(y=>line(0,y,1086,y,'rgba(30,110,255,.35)',1.2));
+g.globalCompositeOperation='lighter';
+[110,218,345,740,885,990].forEach(x=>{glow(x,1240,9,130,'rgba(0,140,255,.8)');glow(x,1240,25,6,'rgba(150,220,255,.9)')});
+glow(550,1225,480,45,'rgba(0,150,255,.8)');
+g.globalCompositeOperation='source-over';
+[[178,988],[288,1060],[408,1093],[730,1054],[885,1124]].forEach(([x,y])=>glow(x,y,6,6,'#8fdcff'));
+
+// ডাল: [শুরুর প্রস্থ, শেষ প্রস্থ, x,y, x,y ...]
+const B=[
+// মাঝের কাণ্ড ও উপরের ডাল
+[95,62, 560,880, 565,740, 570,640, 558,540],
+[50,26, 550,560, 510,470, 465,400, 450,320],
+[25,3, 450,320, 430,250, 385,190, 375,130, 342,112],
+[12,2, 385,190, 330,205, 262,180],
+[10,2, 377,150, 405,125, 420,90],
+[17,3, 452,330, 485,270, 550,240, 565,180, 585,145],
+[10,2, 485,270, 500,215, 470,185, 440,170],
+[47,24, 570,560, 610,480, 660,420, 715,330],
+[25,4, 715,330, 720,250, 708,200, 730,160, 720,115],
+[10,2, 722,240, 775,205, 800,165, 828,148],
+[17,3, 715,335, 780,285, 850,265, 918,238],
+[18,2, 655,425, 640,345, 590,300, 565,245, 530,185],
+[11,2, 515,420, 545,350, 510,305],
+// বাঁ পাশ
+[38,18, 530,545, 440,490, 360,465, 300,420],
+[18,3, 300,420, 235,375, 185,310, 120,300],
+[13,2, 300,420, 280,340, 240,300, 225,250],
+[11,2, 360,465, 370,390, 330,340, 335,270],
+[48,26, 540,730, 450,670, 360,655, 290,610],
+[26,3, 290,610, 210,550, 150,470, 60,370],
+[15,2, 290,610, 180,620, 100,600, 25,565],
+[14,2, 300,600, 300,520, 310,470, 270,445],
+[12,2, 180,505, 100,480, 20,455],
+[10,2, 450,670, 420,590, 370,545, 345,490],
+[52,30, 540,860, 470,800, 380,755, 270,750],
+[29,3, 270,750, 180,720, 110,660, 15,600],
+[15,2, 270,750, 170,760, 90,715, 10,690],
+[20,2, 390,765, 300,815, 240,870, 90,918],
+[10,2, 200,775, 130,805, 35,825],
+[10,2, 290,830, 300,875, 240,920],
+// ডান পাশ
+[42,20, 580,690, 660,645, 730,565, 810,470],
+[20,3, 810,470, 850,400, 930,385, 1045,340],
+[14,2, 815,465, 830,380, 880,340, 940,285],
+[11,2, 760,535, 765,445, 800,390, 790,330],
+[22,3, 760,540, 850,520, 930,470, 1050,465],
+[45,26, 590,820, 690,745, 760,715, 840,690],
+[26,3, 840,690, 930,630, 985,560, 1025,470],
+[16,2, 840,690, 950,690, 1010,650, 1065,600],
+[14,2, 900,650, 970,590, 1070,590],
+[12,2, 720,730, 690,640, 720,585, 670,470],
+[40,20, 595,850, 690,795, 790,800, 850,860],
+[19,2, 850,860, 900,895, 950,905, 1000,945],
+[12,2, 790,800, 900,795, 1055,765],
+[10,2, 880,795, 950,760, 1050,710],
+[9,2, 850,860, 930,860, 1050,885],
+];
+
+function smooth(p){
+  const o=[];
+  for(let i=0;i<p.length-1;i++){
+    const a=p[i-1]||p[i],b=p[i],c=p[i+1],d=p[i+2]||c;
+    for(let t=0;t<1;t+=.06){
+      o.push([0,1].map(k=>.5*(2*b[k]+(c[k]-a[k])*t+(2*a[k]-5*b[k]+4*c[k]-d[k])*t*t+(3*b[k]-a[k]-3*c[k]+d[k])*t*t*t)));
+    }
+  }
+  o.push(p[p.length-1]);return o;
+}
+const S=[], T=[];
+B.forEach(([w0,w1,...n])=>{
+  const p=[];for(let i=0;i<n.length;i+=2)p.push([n[i],n[i+1]]);
+  const q=smooth(p);
+  q.slice(1).forEach((b,i)=>{
+    const a=q[i], w=w0+(w1-w0)*i/q.length;
+    S.push([a,b,w]);
+    if(w<24 && i%5==3) twig(b[0],b[1],Math.atan2(b[1]-a[1],b[0]-a[0])+(R()<.5?-1:1)*R(.5,1.2),R(28,55),w*.45,2);
+  });
+  const e=q[q.length-1],d=q[q.length-6];
+  for(let k=-1;k<2;k++) twig(e[0],e[1],Math.atan2(e[1]-d[1],e[0]-d[0])+k*.7,R(20,38),2.4,1);
+});
+function twig(x,y,a,L,w,n){
+  for(let i=0;i<3;i++){
+    a+=R(-.5,.5);
+    const X=x+Math.cos(a)*L/3, Y=y+Math.sin(a)*L/3-2;
+    T.push([[x,y],[X,Y],Math.max(w*(1-i*.25),.8)]);
+    x=X;y=Y;
+    if(n>0 && i<2) twig(x,y,a+(i?-.9:.9),L*.5,w*.55,n-1);
+  }
+}
+
+// গুঁড়ি ও শিকড়
+function trunk(){
+  g.beginPath();g.moveTo(518,760);
+  g.bezierCurveTo(530,900,500,880,495,960);
+  g.bezierCurveTo(488,1100,450,1160,360,1200);
+  g.lineTo(470,1250);g.lineTo(650,1250);g.lineTo(745,1200);
+  g.bezierCurveTo(650,1160,615,1080,618,950);
+  g.bezierCurveTo(620,870,620,820,610,760);g.closePath();
+}
+const roots=[[155,1254],[215,1252],[280,1270],[380,1270],[415,1273],[480,1275],[630,1276],[690,1260],[765,1277],[900,1272],[955,1252]];
+roots.forEach(([x,y])=>{
+  const q=smooth([[550+(x-550)*.08,1100],[550+(x-550)*.25,1195],[550+(x-550)*.6,1225+R(-12,15)],[x,y]]);
+  q.slice(1).forEach((b,i)=>S.push([q[i],b,Math.max(48*(1-i/q.length),2)]));
+});
+
+g.lineCap=g.lineJoin='round';
+// নীল আভা
+g.shadowColor='#0a9cff';g.shadowBlur=24;
+S.forEach(([a,b,w])=>line(...a,...b,'#06276e',w+5));
+g.fillStyle='#06276e';trunk();g.fill();
+g.shadowBlur=0;
+// ডালের রং ও আলো-ছায়া
+T.forEach(([a,b,w])=>{line(...a,...b,'#241712',w+.8);line(a[0],a[1]-.5,b[0],b[1]-.5,'rgba(215,205,215,.8)',w*.45)});
+S.forEach(([a,b,w])=>line(...a,...b,'#1c100a',w+1));
+g.fillStyle='#3a2313';trunk();g.fill();
+S.forEach(([a,b,w])=>line(...a,...b,'#3a2313',w*.82));
+
+// বাকলের খাঁজ
+const bark=['#120905','#5c3a1e','#8a5c30','#c19058'];
+S.forEach(([a,b,w])=>{
+  if(w<4)return;
+  const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1, nx=-(b[1]-a[1])/L, ny=(b[0]-a[0])/L;
+  for(let i=0;i<w/6;i++){
+    const o=R(-.4,.4)*w, j=R(-2,2);
+    line(a[0]+nx*o,a[1]+ny*o,b[0]+nx*(o+j),b[1]+ny*(o+j),bark[R(0,4)|0],R(.8,2.4));
+  }
+});
+g.save();trunk();g.clip();
+for(let i=0;i<1500;i++){
+  let x=R(360,745), y=R(760,1250);
+  const lean=(x-555)/110*Math.max(0,(y-1000)/200);
+  g.strokeStyle=bark[R(0,4)|0];g.lineWidth=R(.8,3);
+  g.beginPath();g.moveTo(x,y);
+  g.quadraticCurveTo(x+R(-6,6)+lean*12,y+14,x+lean*28,y+R(18,42));g.stroke();
+}
+g.restore();
+
+// প্রতিফলন
+const snap=document.createElement('canvas');snap.width=1086;snap.height=190;
+snap.getContext('2d').drawImage(g.canvas,0,1085,1086,190,0,0,1086,190);
+g.save();g.translate(0,1468);g.scale(1,-1);g.globalAlpha=.3;g.filter='blur(3px)';
+g.drawImage(snap,0,0);g.restore();
+
 </script>
 </body>
 </html>
