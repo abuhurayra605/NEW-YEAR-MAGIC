@@ -18,6 +18,35 @@ input{width:100%;padding:14px;margin:10px 0;background:#101f3b;color:white;borde
 button:disabled{opacity:.5}
 #logout{display:none}
 @media(max-width:480px){.preview,.gallery{grid-template-columns:repeat(2,1fr)}}
+
+/* ADMIN ONLY SCROLL FIX */
+html, body {
+  height: auto !important;
+  min-height: 100% !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  overscroll-behavior-y: auto !important;
+}
+
+.page {
+  height: auto !important;
+  min-height: 100vh !important;
+  max-height: none !important;
+  overflow: visible !important;
+  align-items: flex-start !important;
+}
+
+.admin {
+  padding-bottom: 45px !important;
+}
+
+@media (max-width: 700px) {
+  .page {
+    min-height: 100svh !important;
+    padding-bottom: 45px !important;
+  }
+}
+
 </style>
 </head>
 <body>
