@@ -786,3 +786,92 @@ button:hover {
     color:#f0f9ff!important;
     text-shadow:0 0 8px #fff,0 0 18px #168bff,0 0 35px #087bff!important;
 }
+
+/* ===== CLEAN ROYAL METALLIC HERO ===== */
+
+/* Remove oversized golden aura */
+.hero-orbit .ring-two {
+    display:none!important;
+    box-shadow:none!important;
+    animation:none!important;
+}
+
+.hero-orbit::before {
+    background:radial-gradient(
+        ellipse,
+        rgba(20,115,255,.20),
+        transparent 72%
+    )!important;
+    filter:blur(18px)!important;
+}
+
+/* Premium silver-blue HAPPY NEW YEAR */
+.hero-orbit .main-title {
+    font-family:Arial,system-ui,sans-serif!important;
+    font-weight:1000!important;
+    letter-spacing:2px!important;
+    line-height:1.08!important;
+    background:linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #dff7ff 18%,
+        #72caff 38%,
+        #ffffff 49%,
+        #438bdc 67%,
+        #dff7ff 84%,
+        #ffffff 100%
+    )!important;
+    background-size:100% 220%!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+    -webkit-text-stroke:1px rgba(220,245,255,.8);
+    filter:drop-shadow(0 3px 0 #16477d)
+           drop-shadow(0 6px 0 #071b38)
+           drop-shadow(0 0 12px #168bff)!important;
+    animation:royalSilverShine 5s ease-in-out infinite!important;
+}
+
+.hero-orbit .main-title span {
+    background:linear-gradient(
+        110deg,
+        #ffffff,#9ce7ff,#398de9,
+        #ffffff,#b9eaff,#ffffff
+    )!important;
+    background-size:250% 100%!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+    -webkit-text-stroke:1px rgba(225,248,255,.9);
+    filter:drop-shadow(0 3px 0 #16477d)
+           drop-shadow(0 6px 0 #071b38)
+           drop-shadow(0 0 14px #168bff)!important;
+}
+
+/* Elegant 2027 metallic gold */
+.hero-orbit .year {
+    background:linear-gradient(
+        180deg,
+        #fff9df 0%,
+        #e9c879 24%,
+        #a97727 48%,
+        #ffe8a5 65%,
+        #c28a32 82%,
+        #fff4ce 100%
+    )!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+    -webkit-text-stroke:1px rgba(255,231,174,.8);
+    filter:drop-shadow(0 3px 0 #684516)
+           drop-shadow(0 6px 0 #241706)
+           drop-shadow(0 0 10px #d7a747)!important;
+}
+
+@keyframes royalSilverShine {
+    0%,100% {background-position:50% 0%}
+    50% {background-position:50% 100%}
+}
