@@ -7,40 +7,42 @@
 <link rel="stylesheet" href="assets/css/experience.css">
 
 <style>
+
 *{box-sizing:border-box}
 body{
  overflow-x:hidden;
- background:
-  radial-gradient(ellipse at 50% 58%,#073c69 0%,#061b35 38%,#02050d 78%,#000 100%);
+ background:#000;
 }
 .page{padding:18px 12px 35px;overflow:hidden}
-.content{max-width:1100px!important;width:100%}
+.content{max-width:1200px!important;width:100%}
 .tree-intro{text-align:center;margin-bottom:12px}
 .tree-stage{
- position:relative;width:100%;max-width:1050px;
- height:790px;margin:10px auto 25px;overflow:visible;
- isolation:isolate;
+ position:relative;width:100%;max-width:1200px;
+ height:790px;margin:10px auto 25px;
+ overflow:hidden;isolation:isolate;
+ background:
+  radial-gradient(ellipse at 50% 57%,#07558b 0%,#073052 30%,#031323 62%,#000 100%);
 }
 .tree-stage:before{
- content:"";position:absolute;z-index:-1;
- left:50%;top:10%;transform:translateX(-50%);
- width:115%;height:75%;border-radius:50%;
+ content:"";position:absolute;z-index:0;pointer-events:none;
+ inset:0;
  background:
-  repeating-conic-gradient(from 255deg at 50% 58%,
-   transparent 0deg 7deg,#078bff12 8deg 10deg,transparent 11deg 17deg);
+  repeating-conic-gradient(from 250deg at 50% 61%,
+   transparent 0deg 5deg,#19aaff20 6deg 7deg,
+   transparent 8deg 13deg),
+  radial-gradient(ellipse at 50% 59%,#16aaff66 0%,#0875c633 32%,transparent 70%);
  filter:blur(5px);
- mask-image:radial-gradient(ellipse,#000 10%,transparent 72%);
 }
 .tree-stage:after{
- content:"";position:absolute;z-index:0;
- left:-10%;right:-10%;bottom:0;height:16%;
+ content:"";position:absolute;z-index:2;pointer-events:none;
+ left:-15%;right:-15%;bottom:-1%;height:19%;
  background:
-  linear-gradient(180deg,transparent,#06182b99),
-  repeating-linear-gradient(90deg,transparent 0 115px,#258bd022 116px 117px);
- border-bottom:1px solid #168bff22;
- transform:perspective(260px) rotateX(12deg);
+  linear-gradient(180deg,transparent,#06101c99),
+  repeating-linear-gradient(90deg,transparent 0 105px,#48baff20 106px 108px),
+  repeating-linear-gradient(0deg,transparent 0 45px,#48baff18 46px 48px);
+ transform:perspective(300px) rotateX(17deg);
  transform-origin:bottom;
- pointer-events:none;
+ border-top:1px solid #48baff22;
 }
 .tree-svg{
  position:absolute;inset:0;width:100%;height:100%;
@@ -50,29 +52,35 @@ body{
 .tree-svg path{
  fill:none;stroke-linecap:round;stroke-linejoin:round;
 }
-.trunk{stroke:url(#wood);stroke-width:65}
-.branch{stroke:url(#branchWood);stroke-width:27}
-.small-branch{stroke:url(#branchWood);stroke-width:14}
-.twig{stroke:#765239;stroke-width:8}
-.roots{stroke:url(#wood);stroke-width:24}
-.photo-layer{position:absolute;inset:0;z-index:3;pointer-events:none}
+.trunk-outline{stroke:#171513;stroke-width:100}
+.trunk{stroke:url(#wood);stroke-width:76}
+.trunk-light{stroke:#b18a5d;stroke-width:9;opacity:.22}
+.branch-outline{stroke:#171513;stroke-width:43}
+.branch{stroke:url(#branchWood);stroke-width:29}
+.branch-light{stroke:#b58b5b;stroke-width:5;opacity:.24}
+.small-outline{stroke:#171513;stroke-width:25}
+.small-branch{stroke:url(#branchWood);stroke-width:16}
+.twig{stroke:#59402d;stroke-width:9}
+.roots-outline{stroke:#171513;stroke-width:34}
+.roots{stroke:url(#wood);stroke-width:23}
+.photo-layer{position:absolute;inset:0;z-index:4;pointer-events:none}
 .hanging-photo{
- position:absolute;width:104px;height:132px;
- transform:translateX(-50%);z-index:3;
+ position:absolute;width:94px;height:122px;
+ transform:translateX(-50%);z-index:4;
  animation:photoFloat 5s ease-in-out infinite;
  pointer-events:auto;
 }
 .hanging-photo:nth-child(2n){animation-delay:-1.5s}
 .hanging-photo:nth-child(3n){animation-delay:-2.5s}
 .hanging-photo:before{
- content:"";position:absolute;width:2px;height:27px;
+ content:"";position:absolute;width:2px;height:24px;
  background:linear-gradient(#6bbcff,#d6eaff);
- top:-26px;left:50%;box-shadow:0 0 8px #168cff;
+ top:-23px;left:50%;box-shadow:0 0 8px #168cff;
 }
 .photo-frame{
- width:100%;height:100%;padding:6px 6px 15px;
- background:linear-gradient(145deg,#f5e9d5,#fff,#c8d9ed);
- border:2px solid #9bd5ff;border-radius:5px;
+ width:100%;height:100%;padding:6px 6px 14px;
+ background:linear-gradient(145deg,#e9e4d9,#fff,#c8d9ed);
+ border:2px solid #b9dfff;border-radius:3px;
  box-shadow:0 0 14px #168cff99,0 5px 18px #0009;
  position:relative;
 }
@@ -87,10 +95,9 @@ body{
 }
 .photo-frame:hover{box-shadow:0 0 28px #168cff}
 .tree-ground{
- position:absolute;z-index:2;bottom:3%;left:50%;
- transform:translateX(-50%);width:58%;height:35px;
- border-radius:50%;
- background:#168cff66;filter:blur(22px);
+ position:absolute;z-index:2;bottom:5%;left:50%;
+ transform:translateX(-50%);width:65%;height:45px;
+ border-radius:50%;background:#168cff88;filter:blur(27px);
 }
 #status{text-align:center;min-height:30px}
 #viewer{
@@ -113,19 +120,24 @@ body{
 }
 @media(max-width:700px){
  .tree-stage{height:620px;margin-top:5px}
- .hanging-photo{width:70px;height:94px}
- .hanging-photo:before{height:20px;top:-19px}
- .photo-frame{padding:4px 4px 11px}
- .trunk{stroke-width:48}
- .branch{stroke-width:20}
- .small-branch{stroke-width:11}
- .twig{stroke-width:6}
- .roots{stroke-width:17}
+ .hanging-photo{width:65px;height:88px}
+ .hanging-photo:before{height:18px;top:-17px}
+ .photo-frame{padding:4px 4px 10px}
+ .trunk-outline{stroke-width:85}
+ .trunk{stroke-width:64}
+ .branch-outline{stroke-width:37}
+ .branch{stroke-width:24}
+ .small-outline{stroke-width:21}
+ .small-branch{stroke-width:13}
+ .twig{stroke-width:7}
+ .roots-outline{stroke-width:29}
+ .roots{stroke-width:19}
 }
 @media(max-width:390px){
- .tree-stage{height:550px}
- .hanging-photo{width:59px;height:81px}
+ .tree-stage{height:570px}
+ .hanging-photo{width:58px;height:80px}
 }
+
 </style>
 </head>
 
@@ -143,56 +155,93 @@ body{
 
   <section class="tree-stage" aria-label="Memory tree with hanging photographs">
    <svg class="tree-svg" viewBox="0 0 900 780" preserveAspectRatio="none">
- <defs>
-  <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
-   <stop offset="0" stop-color="#291b16"/>
-   <stop offset=".22" stop-color="#60402b"/>
-   <stop offset=".48" stop-color="#a8784d"/>
-   <stop offset=".7" stop-color="#67452e"/>
-   <stop offset="1" stop-color="#241914"/>
-  </linearGradient>
-  <linearGradient id="branchWood" x1="0" y1="0" x2="1" y2="1">
-   <stop offset="0" stop-color="#3b281e"/>
-   <stop offset=".5" stop-color="#a47750"/>
-   <stop offset="1" stop-color="#39251b"/>
-  </linearGradient>
- </defs>
+<defs>
+ <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0">
+  <stop offset="0" stop-color="#171411"/>
+  <stop offset=".2" stop-color="#493526"/>
+  <stop offset=".48" stop-color="#806044"/>
+  <stop offset=".7" stop-color="#493222"/>
+  <stop offset="1" stop-color="#171310"/>
+ </linearGradient>
+ <linearGradient id="branchWood" x1="0" y1="0" x2="1" y2="1">
+  <stop offset="0" stop-color="#211a15"/>
+  <stop offset=".48" stop-color="#705039"/>
+  <stop offset="1" stop-color="#302219"/>
+ </linearGradient>
+</defs>
 
- <!-- Main trunk -->
- <path class="trunk" d="M450 748 C410 665 466 585 445 500 C420 405 465 315 450 185"/>
+<!-- Deep central trunk -->
+<path class="trunk-outline" d="M450 755 C420 690 430 635 440 580 C450 525 430 480 450 430 C470 375 455 320 450 270 C445 220 450 180 450 145"/>
+<path class="trunk" d="M450 755 C420 690 430 635 440 580 C450 525 430 480 450 430 C470 375 455 320 450 270 C445 220 450 180 450 145"/>
+<path class="trunk-light" d="M438 710 C448 640 445 570 456 510 C462 440 452 350 459 280"/>
 
- <!-- Main spreading branches -->
- <path class="branch" d="M450 535 C365 470 270 410 105 365"/>
- <path class="branch" d="M450 505 C540 435 655 365 815 325"/>
- <path class="branch" d="M450 425 C350 350 270 285 145 220"/>
- <path class="branch" d="M450 390 C555 310 665 245 790 185"/>
- <path class="branch" d="M450 295 C400 225 365 165 350 85"/>
- <path class="branch" d="M450 285 C500 210 550 145 600 75"/>
+<!-- Main left limbs -->
+<path class="branch-outline" d="M448 520 C380 480 330 435 270 405 C205 372 145 355 55 350"/>
+<path class="branch" d="M448 520 C380 480 330 435 270 405 C205 372 145 355 55 350"/>
+<path class="branch-outline" d="M445 450 C380 400 330 350 275 315 C215 280 165 260 95 245"/>
+<path class="branch" d="M445 450 C380 400 330 350 275 315 C215 280 165 260 95 245"/>
+<path class="branch-outline" d="M447 365 C390 315 355 270 315 220 C280 175 245 150 195 125"/>
+<path class="branch" d="M447 365 C390 315 355 270 315 220 C280 175 245 150 195 125"/>
+<path class="branch-outline" d="M450 300 C410 250 390 205 370 155 C355 120 330 95 300 75"/>
+<path class="branch" d="M450 300 C410 250 390 205 370 155 C355 120 330 95 300 75"/>
 
- <!-- Secondary branches -->
- <path class="small-branch" d="M300 425 Q245 350 195 285"/>
- <path class="small-branch" d="M235 395 Q160 355 75 345"/>
- <path class="small-branch" d="M585 405 Q650 320 710 270"/>
- <path class="small-branch" d="M680 360 Q755 325 850 300"/>
- <path class="small-branch" d="M280 305 Q220 245 190 165"/>
- <path class="small-branch" d="M610 275 Q675 205 720 125"/>
- <path class="small-branch" d="M385 205 Q330 145 290 120"/>
- <path class="small-branch" d="M525 205 Q585 145 650 120"/>
+<!-- Main right limbs -->
+<path class="branch-outline" d="M452 520 C520 480 570 435 630 405 C695 372 755 355 845 350"/>
+<path class="branch" d="M452 520 C520 480 570 435 630 405 C695 372 755 355 845 350"/>
+<path class="branch-outline" d="M455 450 C520 400 570 350 625 315 C685 280 735 260 805 245"/>
+<path class="branch" d="M455 450 C520 400 570 350 625 315 C685 280 735 260 805 245"/>
+<path class="branch-outline" d="M453 365 C510 315 545 270 585 220 C620 175 655 150 705 125"/>
+<path class="branch" d="M453 365 C510 315 545 270 585 220 C620 175 655 150 705 125"/>
+<path class="branch-outline" d="M450 300 C490 250 510 205 530 155 C545 120 570 95 600 75"/>
+<path class="branch" d="M450 300 C490 250 510 205 530 155 C545 120 570 95 600 75"/>
 
- <!-- Fine branch tips -->
- <path class="twig" d="M195 285 Q155 245 145 190 M145 220 Q105 195 90 160"/>
- <path class="twig" d="M75 345 Q45 315 38 275 M105 365 Q70 375 48 400"/>
- <path class="twig" d="M710 270 Q755 220 760 170 M790 185 Q835 155 850 120"/>
- <path class="twig" d="M850 300 Q875 265 878 230 M815 325 Q850 345 875 370"/>
- <path class="twig" d="M190 165 Q170 125 175 95 M290 120 Q270 85 270 55"/>
- <path class="twig" d="M720 125 Q740 85 735 55 M650 120 Q680 80 685 45"/>
- <path class="twig" d="M350 85 Q330 55 335 30 M600 75 Q620 45 615 20"/>
+<!-- Dense secondary branches left -->
+<path class="small-outline" d="M300 420 Q245 370 205 320 Q175 285 155 245"/>
+<path class="small-branch" d="M300 420 Q245 370 205 320 Q175 285 155 245"/>
+<path class="small-outline" d="M250 395 Q205 385 155 390 Q110 390 70 375"/>
+<path class="small-branch" d="M250 395 Q205 385 155 390 Q110 390 70 375"/>
+<path class="small-outline" d="M275 315 Q230 270 220 215 Q215 180 225 145"/>
+<path class="small-branch" d="M275 315 Q230 270 220 215 Q215 180 225 145"/>
+<path class="small-outline" d="M355 265 Q315 225 300 180 Q290 145 295 110"/>
+<path class="small-branch" d="M355 265 Q315 225 300 180 Q290 145 295 110"/>
+<path class="small-outline" d="M190 365 Q145 330 115 295 Q95 265 90 225"/>
+<path class="small-branch" d="M190 365 Q145 330 115 295 Q95 265 90 225"/>
+<path class="small-outline" d="M150 355 Q115 345 85 320 Q60 295 48 265"/>
+<path class="small-branch" d="M150 355 Q115 345 85 320 Q60 295 48 265"/>
 
- <!-- Visible roots -->
- <path class="roots" d="M450 700 Q405 755 340 760 Q310 760 290 775"/>
- <path class="roots" d="M450 700 Q495 755 560 760 Q590 760 610 775"/>
- <path class="roots" d="M445 710 Q420 765 390 775"/>
- <path class="roots" d="M455 710 Q480 765 510 775"/>
+<!-- Dense secondary branches right -->
+<path class="small-outline" d="M600 420 Q655 370 695 320 Q725 285 745 245"/>
+<path class="small-branch" d="M600 420 Q655 370 695 320 Q725 285 745 245"/>
+<path class="small-outline" d="M650 395 Q695 385 745 390 Q790 390 830 375"/>
+<path class="small-branch" d="M650 395 Q695 385 745 390 Q790 390 830 375"/>
+<path class="small-outline" d="M625 315 Q670 270 680 215 Q685 180 675 145"/>
+<path class="small-branch" d="M625 315 Q670 270 680 215 Q685 180 675 145"/>
+<path class="small-outline" d="M545 265 Q585 225 600 180 Q610 145 605 110"/>
+<path class="small-branch" d="M545 265 Q585 225 600 180 Q610 145 605 110"/>
+<path class="small-outline" d="M710 365 Q755 330 785 295 Q805 265 810 225"/>
+<path class="small-branch" d="M710 365 Q755 330 785 295 Q805 265 810 225"/>
+<path class="small-outline" d="M750 355 Q785 345 815 320 Q840 295 852 265"/>
+<path class="small-branch" d="M750 355 Q785 345 815 320 Q840 295 852 265"/>
+
+<!-- Fine twigs spread across the crown -->
+<path class="twig" d="M155 245 Q120 215 115 175 M115 175 Q95 150 98 120 M205 320 Q170 295 165 260"/>
+<path class="twig" d="M70 375 Q45 345 35 315 M85 320 Q55 300 42 270 M95 245 Q75 215 80 185"/>
+<path class="twig" d="M225 145 Q205 115 210 80 M295 110 Q280 80 285 48 M300 180 Q270 155 260 125"/>
+<path class="twig" d="M745 245 Q780 215 785 175 M785 175 Q805 150 802 120 M695 320 Q730 295 735 260"/>
+<path class="twig" d="M830 375 Q855 345 865 315 M815 320 Q845 300 858 270 M805 245 Q825 215 820 185"/>
+<path class="twig" d="M675 145 Q695 115 690 80 M605 110 Q620 80 615 48 M600 180 Q630 155 640 125"/>
+<path class="twig" d="M370 155 Q350 125 355 95 M530 155 Q550 125 545 95"/>
+<path class="twig" d="M155 390 Q120 405 95 430 M745 390 Q780 405 805 430"/>
+
+<!-- Natural exposed roots -->
+<path class="roots-outline" d="M450 690 C420 730 380 745 325 748 Q285 750 255 770"/>
+<path class="roots" d="M450 690 C420 730 380 745 325 748 Q285 750 255 770"/>
+<path class="roots-outline" d="M450 690 C480 730 520 745 575 748 Q615 750 645 770"/>
+<path class="roots" d="M450 690 C480 730 520 745 575 748 Q615 750 645 770"/>
+<path class="roots-outline" d="M445 700 Q415 755 390 775"/>
+<path class="roots" d="M445 700 Q415 755 390 775"/>
+<path class="roots-outline" d="M455 700 Q485 755 510 775"/>
+<path class="roots" d="M455 700 Q485 755 510 775"/>
 </svg>
 
    <div class="photo-layer" id="photoLayer"></div>
@@ -210,9 +259,9 @@ body{
 
 <script>
 const positions=[
- [10,39],[19,28],[29,20],[39,13],[50,10],[61,13],[71,20],[81,28],[90,39],
- [16,49],[28,39],[39,31],[61,31],[72,39],[84,49],
- [23,59],[36,52],[50,45],[64,52],[77,59]
+ [7,38],[14,27],[22,19],[31,13],[40,10],[50,8],[60,10],[69,13],[78,19],[86,27],[93,38],
+ [10,50],[20,42],[30,34],[40,27],[60,27],[70,34],[80,42],[90,50],
+ [17,59],[29,52],[40,46],[50,40],[60,46],[71,52],[83,59]
 ];
 
 function getPhotoURL(photo){
