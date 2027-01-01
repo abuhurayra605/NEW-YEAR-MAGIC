@@ -730,3 +730,59 @@ button:hover {
         animation:none!important;
     }
 }
+
+/* ===== FINAL PREMIUM TITLE OVERRIDE ===== */
+.hero-orbit .main-title {
+    font-size:clamp(48px,11vw,88px)!important;
+    font-weight:1000!important;
+    letter-spacing:2px!important;
+    line-height:1.08!important;
+    background:linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #52caff 18%,
+        #087bff 35%,
+        #ffffff 50%,
+        #ffd36b 65%,
+        #fff4d0 80%,
+        #168bff 100%
+    )!important;
+    background-size:300% 100%!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+    filter:
+        drop-shadow(0 3px 0 #063b91)
+        drop-shadow(0 6px 0 #03142f)
+        drop-shadow(0 0 15px #168bff)
+        drop-shadow(0 0 35px #087bff)!important;
+    animation:titleShimmer 4s linear infinite,
+              titleGlow 2s ease-in-out infinite alternate!important;
+}
+
+.hero-orbit .main-title span {
+    display:inline-block;
+    background:linear-gradient(
+        90deg,#ffffff,#8de4ff,#087bff,#ffffff,#ffe6a1,#ffffff
+    )!important;
+    background-size:250% 100%!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    -webkit-text-fill-color:transparent!important;
+    color:transparent!important;
+    filter:drop-shadow(0 0 14px #168bff);
+}
+
+.hero-orbit .year {
+    font-size:clamp(55px,14vw,105px)!important;
+    font-weight:1000!important;
+    letter-spacing:5px!important;
+    line-height:1.1!important;
+}
+
+.hero-orbit .subtitle {
+    font-size:clamp(12px,2.8vw,16px)!important;
+    color:#f0f9ff!important;
+    text-shadow:0 0 8px #fff,0 0 18px #168bff,0 0 35px #087bff!important;
+}
