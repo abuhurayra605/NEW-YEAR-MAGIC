@@ -2,47 +2,176 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050817">
 <title>The Magical Lamp</title>
 <link rel="stylesheet" href="assets/css/experience.css">
 <style>
-.scene{height:390px;position:relative;margin:15px auto}
-.post{position:absolute;width:13px;height:250px;background:linear-gradient(90deg,#26364e,#b1c5dc,#24364c);bottom:0;left:50%;transform:translateX(-50%);border-radius:8px;box-shadow:0 0 15px #448cff55}
-.arm{position:absolute;width:115px;height:12px;background:#a6bdd8;top:80px;left:calc(50% - 5px);border-radius:10px}
-.head{position:absolute;width:80px;height:45px;top:85px;left:calc(50% + 65px);background:#334a68;border:3px solid #9bb8d7;border-radius:50% 50% 12px 12px;transition:.3s}
-.bulb{position:absolute;width:25px;height:25px;border-radius:50%;background:#52647d;top:119px;left:calc(50% + 93px);transition:.3s}
-.light .bulb{background:#fff5a4;box-shadow:0 0 30px 15px #ffd76a,0 0 100px 50px #ffcf5366}
-.light .head{background:#ffdc77;box-shadow:0 0 40px #ffc94b}
-.cord{position:absolute;top:125px;left:calc(50% + 32px);height:115px;width:4px;background:#e4d9bd;touch-action:none;cursor:grab;z-index:5}
-.pull{position:absolute;bottom:-9px;left:-9px;width:22px;height:22px;border-radius:50%;background:#f3d18a;border:2px solid white}
-.light .scene:after{content:"";position:absolute;top:135px;left:50%;width:220px;height:220px;transform:translateX(5%);background:radial-gradient(circle,#ffda7544,transparent 70%);pointer-events:none}
+body{transition:background 1.5s ease}
+.page{isolation:isolate;transition:background 1.5s ease}
+.page:before{
+content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+opacity:0;transition:opacity 1.5s ease;
+background:
+radial-gradient(ellipse at 50% 45%,#ffcf5966,transparent 48%),
+radial-gradient(ellipse at 12% 75%,#ffb52b33,transparent 40%),
+radial-gradient(ellipse at 88% 70%,#ffb52b33,transparent 40%);
+}
+.page:after{
+content:"";position:absolute;left:-20%;right:-20%;bottom:-18%;
+height:42%;z-index:-1;pointer-events:none;opacity:0;
+background:radial-gradient(ellipse at center,#ffca5a66,transparent 70%);
+filter:blur(18px);transition:opacity 1.5s ease;
+}
+.scene{
+width:min(100%,390px);height:390px;position:relative;
+margin:15px auto;isolation:isolate;
+}
+.scene:before{
+content:"";position:absolute;inset:-100px -90px;
+z-index:-1;opacity:0;pointer-events:none;
+background:radial-gradient(ellipse at 60% 45%,#ffcf5977,transparent 65%);
+filter:blur(12px);transition:opacity 1.5s ease;
+}
+.post{
+position:absolute;width:13px;height:250px;
+background:linear-gradient(90deg,#26364e,#b1c5dc,#24364c);
+bottom:0;left:50%;transform:translateX(-50%);
+border-radius:8px;box-shadow:0 0 15px #448cff55;
+transition:filter 1.5s,box-shadow 1.5s;
+}
+.arm{
+position:absolute;width:115px;height:12px;background:#a6bdd8;
+top:80px;left:calc(50% - 5px);border-radius:10px;
+transition:filter 1.5s;
+}
+.head{
+position:absolute;width:80px;height:45px;top:85px;
+left:calc(50% + 65px);background:#334a68;
+border:3px solid #9bb8d7;border-radius:50% 50% 12px 12px;
+transition:all 1s;
+}
+.bulb{
+position:absolute;width:25px;height:25px;border-radius:50%;
+background:#52647d;top:119px;left:calc(50% + 93px);
+transition:all 1s;
+}
+.cord{
+position:absolute;top:125px;left:calc(50% + 32px);
+height:115px;width:4px;background:#e4d9bd;
+touch-action:none;cursor:grab;z-index:10;
+}
+.pull{
+position:absolute;bottom:-9px;left:-9px;width:22px;height:22px;
+border-radius:50%;background:#f3d18a;border:2px solid white;
+box-shadow:0 0 10px #ffdc9a;
+}
+.light .bulb{
+background:#fffbd0;
+box-shadow:0 0 25px 15px #fff0a0,0 0 75px 45px #ffd45a,
+0 0 150px 85px #ffb52b88;
+}
+.light .head{
+background:#ffe7a0;border-color:#fff3c4;
+box-shadow:0 0 25px #ffc94b,0 0 65px #ffbd4266;
+}
+.light .post,.light .arm{
+filter:brightness(1.6);
+box-shadow:0 0 25px #ffd16b88;
+}
+.light:after{
+content:"";position:absolute;top:100px;left:50%;
+width:320px;height:320px;transform:translateX(-10%);
+background:radial-gradient(circle,#ffda7577,transparent 70%);
+pointer-events:none;z-index:-1;
+}
+.page.lit:before,.page.lit:after,.page.lit .scene:before{opacity:1}
+body:has(.page.lit){
+background:radial-gradient(ellipse at 50% 35%,#5b431d,#14254a 55%,#050817);
+}
+.page.lit .content{animation:sceneReveal 1.4s ease both}
+.page.lit .eyebrow,.page.lit h1,.page.lit p{
+transition:text-shadow 1.3s,color 1.3s;
+}
+.page.lit h1{ text-shadow:0 0 20px #ffcb63,0 0 45px #ffad36}
+.page.lit .glow{color:#ffe5a1;text-shadow:0 0 18px #ffca54,0 0 35px #ff9f28}
+.fireflies{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.fireflies i{
+position:absolute;width:5px;height:5px;border-radius:50%;
+background:#fff0a0;opacity:0;box-shadow:0 0 12px 4px #ffc64c;
+}
+.page.lit .fireflies i{animation:fly 3s ease-in-out infinite}
+.fireflies i:nth-child(1){left:12%;top:35%;animation-delay:.1s}
+.fireflies i:nth-child(2){left:25%;top:65%;animation-delay:.7s}
+.fireflies i:nth-child(3){left:80%;top:30%;animation-delay:.4s}
+.fireflies i:nth-child(4){left:90%;top:58%;animation-delay:1s}
+.fireflies i:nth-child(5){left:8%;top:78%;animation-delay:1.3s}
+.fireflies i:nth-child(6){left:68%;top:75%;animation-delay:.5s}
+.fireflies i:nth-child(7){left:42%;top:25%;animation-delay:1.5s}
+.fireflies i:nth-child(8){left:55%;top:85%;animation-delay:.9s}
+@keyframes fly{
+0%,100%{opacity:.15;transform:translate(0,0) scale(.7)}
+50%{opacity:1;transform:translate(12px,-22px) scale(1.5)}
+}
+@keyframes sceneReveal{
+0%{filter:brightness(.8)}
+100%{filter:brightness(1.12)}
+}
+@media(max-width:600px){
+.scene{height: min(390px,42dvh);min-height:230px;transform:scale(.88);transform-origin:top center;margin-bottom:-35px}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
 <body>
-<main class="page"><div class="content">
+<main class="page" id="page">
+<div class="fireflies" aria-hidden="true">
+<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+</div>
+<div class="content">
 <div class="eyebrow">✦ MAKE A WISH ✦</div>
 <h1>The Magical <span class="glow">Lamp</span></h1>
 <p>Pull the little cord and let your wish light up the night.</p>
 <div class="scene" id="scene">
-<div class="post"></div><div class="arm"></div><div class="head"></div><div class="bulb"></div>
+<div class="post"></div><div class="arm"></div>
+<div class="head"></div><div class="bulb"></div>
 <div class="cord" id="cord"><div class="pull"></div></div>
 </div>
 <p id="instruction">↓ Pull the hanging cord down ↓</p>
 <p id="lit" class="glow hidden">Your wish is now shining bright ✨</p>
-</div></main>
+</div>
+</main>
 <script>
 const cord=document.getElementById('cord');
+const scene=document.getElementById('scene');
+const page=document.getElementById('page');
 let start=0,drag=false,done=false;
-function begin(e){if(done)return;drag=true;start=e.clientY;cord.setPointerCapture(e.pointerId)}
-function move(e){if(!drag||done)return;const d=e.clientY-start;cord.style.transform=`translateY(${Math.max(0,Math.min(d,100))}px)`;if(d>65)ignite()}
-function end(){drag=false;if(!done)cord.style.transform=''}
+function begin(e){
+if(done)return;
+drag=true;start=e.clientY;
+cord.setPointerCapture(e.pointerId);
+}
+function move(e){
+if(!drag||done)return;
+const d=e.clientY-start;
+cord.style.transform=`translateY(${Math.max(0,Math.min(d,100))}px)`;
+if(d>65)ignite();
+}
+function end(){
+drag=false;
+if(!done)cord.style.transform='';
+}
 function ignite(){
-if(done)return;done=true;drag=false;
-document.getElementById('scene').classList.add('light');
+if(done)return;
+done=true;drag=false;
+scene.classList.add('light');
+page.classList.add('lit');
 document.getElementById('instruction').classList.add('hidden');
 document.getElementById('lit').classList.remove('hidden');
 cord.style.transform='translateY(65px)';
-setTimeout(()=>location.href='tree.html',2000);
+setTimeout(()=>location.href='tree.html',4000);
 }
 cord.addEventListener('pointerdown',begin);
 cord.addEventListener('pointermove',move);
