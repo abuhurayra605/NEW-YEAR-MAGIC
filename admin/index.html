@@ -247,26 +247,29 @@ async function uploadPhotos(){
       uploaded.push({name,path,url:path});
     }
 
-    dashStatus("Saving all photos to gallery...");
-
-    const latest=await readGallery();
-    const merged=new Map();
-
-    [...(latest.data.photos||[]),...uploaded].forEach(photo=>{
-      if(photo.path)merged.set(photo.path,photo);
-    });
-
-    await saveGallery({photos:[...merged.values()]},latest.sha);
-
     selectedFiles=[];
     $("photos").value="";
     $("preview").innerHTML="";
-    dashStatus(`${uploaded.length} photo(s) uploaded successfully!`);
+    dashStatus(`${uploaded.length} photo(s) uploaded. Updating gallery automatically...`);
+
+    for(let attempt=0;attempt<20;attempt++){
+      await new Promise(resolve=>setTimeout(resolve,3000));
+      const latest=await readGallery();
+      const paths=new Set((latest.data.photos||[]).map(p=>p.path));
+
+      if(uploaded.every(p=>paths.has(p.path))){
+        await loadGallery();
+        dashStatus(`${uploaded.length} photo(s) uploaded successfully!`);
+        return;
+      }
+    }
+
     await loadGallery();
+    dashStatus("Photos uploaded. Gallery is still updating; refresh in a moment.");
 
   }catch(e){
     dashStatus("Upload error: "+e.message+
-      (uploaded.length?` (${uploaded.length} photo files uploaded; gallery update needs attention.)`:""));
+      (uploaded.length?` (${uploaded.length} photo files uploaded; gallery update is pending.)`:""));
   }finally{
     $("upload").disabled=!selectedFiles.length;
   }
