@@ -2,43 +2,474 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050817">
 <title>Happy New Year 2027 ❤️</title>
 <link rel="stylesheet" href="assets/css/experience.css">
+
 <style>
-#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
-.final-content{position:relative;z-index:2}
+*{box-sizing:border-box}
+
+html,body{
+ margin:0;width:100%;height:100%;
+ overflow:hidden;
+ background:#030817;
+}
+
+body{
+ color:#fff;
+ background:
+ radial-gradient(ellipse at 50% 35%,#17345e 0%,#08152e 48%,#020611 100%);
+}
+
+#fireworks{
+ position:fixed;inset:0;
+ width:100%;height:100%;
+ pointer-events:none;z-index:5;
+}
+
+.final-content{
+ position:relative;z-index:2;
+ width:100%;max-width:650px;
+ margin:auto;
+}
+
+.page{
+ min-height:100vh;min-height:100dvh;
+ display:flex;align-items:center;justify-content:center;
+ padding:18px;
+ overflow:hidden;
+}
+
+.gift-scene{
+ width:min(100%,430px);
+ text-align:center;
+ animation:sceneIn 1s ease both;
+}
+
+.gift-kicker{
+ font:10px Arial,sans-serif;
+ letter-spacing:4px;color:#a8d6ff;
+ margin-bottom:15px;
+}
+
+.gift-title{
+ font-size:clamp(24px,6vw,36px);
+ color:#f7e4b5;
+ text-shadow:0 0 22px #d4a64e77;
+ margin:0 0 9px;
+}
+
+.gift-subtitle{
+ font:13px Arial,sans-serif;
+ color:#c3d4ec;margin:0 0 30px;
+}
+
+.gift-button{
+ position:relative;
+ display:block;
+ width:100%;max-width:300px;
+ height:250px;
+ margin:auto;
+ border:0;background:none;
+ cursor:pointer;
+ -webkit-tap-highlight-color:transparent;
+}
+
+.gift-box{
+ position:absolute;
+ width:190px;height:130px;
+ left:50%;top:92px;
+ transform:translateX(-50%);
+ border-radius:5px 5px 12px 12px;
+ background:linear-gradient(110deg,#09234a,#174b83 48%,#09234a);
+ border:1px solid #d7b46e;
+ box-shadow:0 15px 40px #0009,0 0 28px #398bff55;
+}
+
+.gift-box:before{
+ content:"";position:absolute;
+ top:0;bottom:0;left:43%;
+ width:23px;
+ background:linear-gradient(90deg,#9b6d2c,#f8df9c,#b17a34);
+}
+
+.gift-box:after{
+ content:"";position:absolute;
+ left:0;right:0;top:0;height:17px;
+ background:linear-gradient(#416b9a,#12345d);
+}
+
+.gift-lid{
+ position:absolute;
+ width:210px;height:37px;
+ left:50%;top:77px;
+ transform:translateX(-50%);
+ border:1px solid #f0d28e;
+ border-radius:5px;
+ background:linear-gradient(100deg,#12335f,#3472a8,#12335f);
+ box-shadow:0 0 18px #e4b95c55;
+ transform-origin:10% 90%;
+}
+
+.gift-lid:before{
+ content:"";position:absolute;
+ left:46%;top:0;bottom:0;width:20px;
+ background:linear-gradient(90deg,#a77735,#ffe3a1,#a77735);
+}
+
+.gift-bow{
+ position:absolute;
+ left:50%;top:48px;
+ transform:translateX(-50%);
+ width:85px;height:45px;
+}
+
+.gift-bow:before,.gift-bow:after{
+ content:"";position:absolute;
+ width:39px;height:30px;
+ border:7px solid #e5bd70;
+ border-radius:50% 50% 8px 50%;
+}
+.gift-bow:before{left:3px;transform:rotate(25deg)}
+.gift-bow:after{right:3px;transform:scaleX(-1) rotate(25deg)}
+
+.gift-bow i{
+ position:absolute;left:36px;top:14px;
+ width:17px;height:17px;border-radius:50%;
+ background:radial-gradient(circle at 30% 30%,#fff0bb,#b47c35);
+ z-index:2;
+}
+
+.gift-glow{
+ position:absolute;left:50%;top:145px;
+ transform:translateX(-50%);
+ width:230px;height:150px;
+ background:radial-gradient(ellipse,#3c9fff55,transparent 70%);
+ filter:blur(12px);
+ animation:glowPulse 2.4s infinite alternate;
+}
+
+.gift-button:active{transform:scale(.97)}
+.gift-hint{
+ margin-top:15px;
+ color:#d6e7ff;
+ font:11px Arial,sans-serif;
+ letter-spacing:1px;
+}
+
+.gift-button.open .gift-lid{
+ animation:lidOpen 1.1s ease forwards;
+}
+
+.gift-button.open .gift-bow{
+ animation:bowFly 1s ease forwards;
+}
+
+.gift-button.open .gift-box{
+ animation:boxGlow 1.4s ease forwards;
+}
+
+.gift-button.open .gift-glow{
+ animation:giftBurst 1.5s ease forwards;
+}
+
+.final-scene{
+ display:none;
+ width:min(100%,560px);
+ text-align:center;
+ animation:sceneIn 1.3s ease both;
+}
+
+.final-scene.show{display:block}
+
+.final-eyebrow{
+ color:#b6d9ff;
+ font:10px Arial,sans-serif;
+ letter-spacing:3px;
+ margin-bottom:14px;
+}
+
+.final-year{
+ font:bold clamp(54px,15vw,88px)/1 Arial,sans-serif;
+ color:#c4e7ff;
+ text-shadow:0 0 12px #168cff,0 0 35px #168cffaa;
+ margin:10px 0 20px;
+}
+
+.heart-wrap{
+ position:relative;
+ width:150px;height:130px;
+ margin:0 auto 12px;
+ display:grid;place-items:center;
+}
+
+.final-heart{
+ font-size:83px;
+ color:#ffb8d2;
+ filter:drop-shadow(0 0 9px #ff80b5) drop-shadow(0 0 23px #398cff);
+ animation:heartBeat 1.8s ease-in-out infinite;
+}
+
+.heart-ring{
+ position:absolute;inset:5px;
+ border:1px solid #8acaff88;
+ border-radius:50%;
+ animation:ringPulse 2.6s ease-out infinite;
+}
+
+.heart-ring:nth-child(2){animation-delay:1.3s}
+
+.final-title{
+ font-size:clamp(25px,6vw,39px);
+ color:#f4dfae;
+ text-shadow:0 0 20px #d2a34b66;
+ margin:10px 0 15px;
+}
+
+.final-message{
+ color:#e0eaff;
+ font-size:clamp(14px,3.7vw,17px);
+ line-height:1.9;
+ max-width:470px;
+ margin:0 auto;
+}
+
+.final-wish{
+ color:#f4d99c;
+ font-size:clamp(15px,4vw,19px);
+ margin:20px auto;
+ text-shadow:0 0 14px #dcae58aa;
+}
+
+.final-sign{
+ color:#a8c9ef;
+ font:10px Arial,sans-serif;
+ letter-spacing:2px;
+ margin:18px 0;
+}
+
+.again-btn{
+ display:inline-block;
+ margin-top:10px;
+ padding:12px 22px;
+ border:1px solid #8fcaff;
+ border-radius:30px;
+ color:#eaf5ff;
+ background:linear-gradient(120deg,#10294c,#28649c);
+ text-decoration:none;
+ font:10px Arial,sans-serif;
+ letter-spacing:1px;
+ box-shadow:0 0 18px #398bff55;
+}
+
+@keyframes sceneIn{
+ from{opacity:0;transform:translateY(15px) scale(.97)}
+ to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+@keyframes glowPulse{
+ from{opacity:.45;transform:translateX(-50%) scale(.85)}
+ to{opacity:1;transform:translateX(-50%) scale(1.2)}
+}
+
+@keyframes lidOpen{
+ 0%{transform:translateX(-50%) rotate(0)}
+ 60%{transform:translateX(-50%) translateY(-30px) rotate(-22deg)}
+ 100%{transform:translateX(-50%) translateY(-55px) rotate(-35deg);opacity:0}
+}
+
+@keyframes bowFly{
+ to{transform:translate(-50%,-75px) scale(1.4);opacity:0}
+}
+
+@keyframes boxGlow{
+ 50%{filter:brightness(2.3);box-shadow:0 0 75px #8dcaff}
+ 100%{filter:brightness(1.6)}
+}
+
+@keyframes giftBurst{
+ to{opacity:0;transform:translateX(-50%) scale(2.5)}
+}
+
+@keyframes heartBeat{
+ 0%,100%{transform:scale(1)}
+ 50%{transform:scale(1.13)}
+}
+
+@keyframes ringPulse{
+ 0%{transform:scale(.65);opacity:.9}
+ 100%{transform:scale(1.35);opacity:0}
+}
+
+@media(max-height:650px){
+ .gift-subtitle{margin-bottom:12px}
+ .gift-button{height:205px;transform:scale(.83)}
+ .gift-hint{margin-top:0}
+ .heart-wrap{height:105px;margin-bottom:0}
+ .final-heart{font-size:65px}
+ .final-year{margin:5px 0 10px}
+ .final-message{line-height:1.65}
+ .final-wish{margin:12px auto}
+}
+
+@media(max-width:380px){
+ .final-message{font-size:13px}
+ .gift-title{font-size:24px}
+}
+
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{
+  animation-duration:.01ms!important;
+  animation-iteration-count:1!important;
+  scroll-behavior:auto!important;
+ }
+}
+
+
+/* Gift box visual layering */
+.gift-glow{z-index:0}
+.gift-box{z-index:1}
+.gift-lid{z-index:2}
+.gift-bow{z-index:3}
+
 </style>
 </head>
+
 <body>
 <canvas id="fireworks"></canvas>
-<main class="page"><div class="content final-content">
-<div class="eyebrow">✦ A NEW CHAPTER, A BEAUTIFUL BEGINNING ✦</div>
-<h1>HAPPY <span class="glow">NEW YEAR</span></h1>
-<div class="glow" style="font-size:75px;font-weight:900">2027</div>
-<div class="card" style="margin-top:30px">
-<p style="font-size:18px">May your days be filled with laughter, your dreams find their wings, and your heart always find reasons to shine.</p>
-<h2 class="glow" style="margin-top:20px">Wishing You Endless Happiness ❤️</h2>
-</div>
-<p style="margin-top:25px">A little journey made with love, just for you.</p>
-<a class="btn" href="index.html">EXPERIENCE AGAIN ↻</a>
-</div></main>
+
+<main class="page">
+  <section class="gift-scene" id="giftScene">
+    <div class="gift-kicker">✦ A LITTLE SURPRISE ✦</div>
+    <h1 class="gift-title">একটি ছোট্ট উপহার</h1>
+    <p class="gift-subtitle">তোমার জন্য যত্ন করে সাজিয়ে রাখা হয়েছে।</p>
+
+    <button class="gift-button" id="giftButton" type="button"
+      aria-label="উপহারের বাক্স খুলুন">
+      <div class="gift-glow"></div>
+      <div class="gift-bow"><i></i></div>
+      <div class="gift-lid"></div>
+      <div class="gift-box"></div>
+    </button>
+
+    <p class="gift-hint">✧ উপহারটি খুলতে বাক্সে স্পর্শ করো ✧</p>
+  </section>
+
+  <section class="final-scene" id="finalScene" aria-live="polite">
+    <div class="final-eyebrow">✦ A NEW CHAPTER, A BEAUTIFUL BEGINNING ✦</div>
+
+    <div class="heart-wrap">
+      <div class="heart-ring"></div>
+      <div class="heart-ring"></div>
+      <div class="final-heart">♥</div>
+    </div>
+
+    <div class="final-year">2027</div>
+    <h1 class="final-title">তোমার জন্য রইল একরাশ শুভকামনা ❤️</h1>
+
+    <p class="final-message">
+      নতুন বছরের প্রতিটি দিন তোমার জন্য বয়ে আনুক নতুন আনন্দ,
+      সুন্দর মুহূর্ত আর অফুরন্ত সম্ভাবনা।
+      তোমার প্রতিটি স্বপ্ন পূরণ হোক।
+    </p>
+
+    <p class="final-wish">
+      সবসময় ভালো থেকো, হাসিখুশি থেকো,
+      আর নিজের যত্ন নিতে কখনো ভুলে যেয়ো না। ❤️
+    </p>
+
+    <div class="final-sign">✦ WITH WARM WISHES ✦</div>
+    <a class="again-btn" href="index.html">EXPERIENCE AGAIN ↻</a>
+  </section>
+</main>
+
 <script>
-const c=document.getElementById('fireworks'),x=c.getContext('2d');
-let W,H,balls=[];
-function resize(){W=c.width=innerWidth;H=c.height=innerHeight}
+const giftButton=document.getElementById("giftButton");
+const giftScene=document.getElementById("giftScene");
+const finalScene=document.getElementById("finalScene");
+
+let opened=false;
+
+giftButton.addEventListener("click",()=>{
+ if(opened)return;
+ opened=true;
+ giftButton.classList.add("open");
+ giftButton.disabled=true;
+
+ setTimeout(()=>{
+   giftScene.style.display="none";
+   finalScene.classList.add("show");
+   startFireworks();
+ },1450);
+});
+
+/* Fireworks start after the gift opens */
+const canvas=document.getElementById("fireworks");
+const ctx=canvas.getContext("2d");
+let W=0,H=0,particles=[],running=false;
+
+function resize(){
+ const dpr=Math.min(window.devicePixelRatio||1,2);
+ W=innerWidth;H=innerHeight;
+ canvas.width=W*dpr;
+ canvas.height=H*dpr;
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+}
+
 function burst(){
-const a=Math.random()*W,b=Math.random()*H*.65+30;
-for(let i=0;i<55;i++){const angle=Math.PI*2*i/55,s=Math.random()*3+1;balls.push({x:a,y:b,vx:Math.cos(angle)*s,vy:Math.sin(angle)*s,life:90})}
+ const x=Math.random()*W;
+ const y=Math.random()*H*.55+30;
+ const colors=["#8bcaff","#f4d58b","#ffffff","#8eabff","#ffc5df"];
+
+ for(let i=0;i<48;i++){
+   const angle=Math.PI*2*i/48;
+   const speed=Math.random()*2.8+1;
+   particles.push({
+     x,y,
+     vx:Math.cos(angle)*speed,
+     vy:Math.sin(angle)*speed,
+     life:65+Math.random()*30,
+     color:colors[Math.floor(Math.random()*colors.length)],
+     size:Math.random()*2+1
+   });
+ }
 }
+
 function draw(){
-x.clearRect(0,0,W,H);
-if(Math.random()<.035)burst();
-balls.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.025;p.life--;x.fillStyle=`rgba(100,190,255,${p.life/90})`;x.beginPath();x.arc(p.x,p.y,2,0,7);x.fill()});
-balls=balls.filter(p=>p.life>0);
-requestAnimationFrame(draw);
+ if(!running)return;
+
+ ctx.clearRect(0,0,W,H);
+
+ if(Math.random()<.045)burst();
+
+ for(const p of particles){
+   p.x+=p.vx;
+   p.y+=p.vy;
+   p.vy+=.018;
+   p.life--;
+
+   ctx.globalAlpha=Math.max(0,p.life/95);
+   ctx.fillStyle=p.color;
+   ctx.beginPath();
+   ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+   ctx.fill();
+ }
+
+ ctx.globalAlpha=1;
+ particles=particles.filter(p=>p.life>0);
+ requestAnimationFrame(draw);
 }
-resize();draw();onresize=resize;
+
+function startFireworks(){
+ if(running)return;
+ running=true;
+ burst();burst();
+ draw();
+}
+
+resize();
+window.addEventListener("resize",resize);
 </script>
 </body>
 </html>
