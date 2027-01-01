@@ -424,6 +424,18 @@ snap.getContext('2d').drawImage(g.canvas,0,1085,1086,190,0,0,1086,190);
 g.save();g.translate(0,1468);g.scale(1,-1);g.globalAlpha=.3;g.filter='blur(3px)';
 g.drawImage(snap,0,0);g.restore();
 
+
+// CANVAS TEST MARK
+g.save();
+g.filter='none';
+g.globalAlpha=1;
+g.fillStyle='#ff1744';
+g.fillRect(20,20,45,45);
+g.restore();
+const testStatus=document.getElementById('status');
+if(testStatus) testStatus.textContent='CANVAS TEST COMPLETE';
+console.log('CANVAS TEST MARK VISIBLE');
+
 </script>
 </body>
 </html>
