@@ -36,8 +36,10 @@ body{
 .roots{stroke:url(#wood);stroke-width:23}
 .photo-layer{position:absolute;inset:0;z-index:4;pointer-events:none}
 .hanging-photo{
- position:absolute;width:86px;height:112px;
+ position:absolute;width:62px;height:82px;
  transform:translateX(-50%) rotate(var(--tilt,0deg));
+ animation:branchSway 4.5s ease-in-out infinite;
+ animation-delay:var(--delay,0s);
  transform-origin:50% -20px;
  z-index:4;pointer-events:auto;
 }
@@ -69,7 +71,7 @@ body{
 }
 .photo-frame:hover{box-shadow:0 0 23px #168cff}
 @media(max-width:700px){
- .hanging-photo{width:65px;height:88px}
+ .hanging-photo{width:49px;height:66px}
  .hanging-photo:before{height:17px;top:-16px}
  .hanging-photo:after{top:-21px}
  .photo-frame{padding:4px 4px 9px}
@@ -90,13 +92,13 @@ body{
  position:absolute;top:18px;right:20px;
  color:white;font-size:32px;cursor:pointer;
 }
-@keyframes photoFloat{
- 0%,100%{transform:translate(-50%,0) rotate(-2deg)}
- 50%{transform:translate(-50%,-7px) rotate(2deg)}
-}
+@keyframes branchSway{
+  0%,100%{transform:translateX(-50%) rotate(calc(var(--tilt,0deg) - 3deg))}
+  50%{transform:translateX(-50%) rotate(calc(var(--tilt,0deg) + 3deg))}
+ }
 @media(max-width:700px){
  .tree-stage{height:auto;margin-top:5px}
- .hanging-photo{width:65px;height:88px}
+ .hanging-photo{width:49px;height:66px}
  .hanging-photo:before{height:18px;top:-17px}
  .photo-frame{padding:4px 4px 10px}
  .trunk-outline{stroke-width:85}
@@ -111,7 +113,7 @@ body{
 }
 @media(max-width:390px){
  .tree-stage{height:auto}
- .hanging-photo{width:58px;height:80px}
+ .hanging-photo{width:45px;height:61px}
 }
 
 </style>
@@ -193,6 +195,7 @@ async function loadMemories(){
    card.style.left=(x/1086*100)+"%";
    card.style.top=(y/1448*100+1.5+extraRows*8)+"%";
    card.style.setProperty("--tilt",tilt+"deg");
+   card.style.setProperty("--delay",(-index*0.37)+"s");
 
    const frame=document.createElement("div");
    frame.className="photo-frame";
@@ -236,8 +239,16 @@ loadMemories();
 </script>
 <!-- BLUE_GLOW_CANVAS_ART -->
 <script>
+window.addEventListener('error', e => {
+  console.error('TREE ERROR:', e.message, e.lineno);
+  const status=document.getElementById('status');
+  if(status) status.textContent='TREE ERROR: '+e.message+' (line '+e.lineno+')';
+});
 
-const g = document.getElementById('c').getContext('2d');
+const canvas = document.getElementById('c');
+console.log('TREE CANVAS:', canvas, canvas?.width, canvas?.height);
+const g = canvas?.getContext('2d');
+if (!g) throw new Error('Tree canvas context unavailable');
 let s = 7;
 const R = (a=0,b=1) => a + (b-a) * ((s = s*16807 % 2147483647) / 2147483647);
 
@@ -405,6 +416,7 @@ for(let i=0;i<1500;i++){
   g.quadraticCurveTo(x+R(-6,6)+lean*12,y+14,x+lean*28,y+R(18,42));g.stroke();
 }
 g.restore();
+console.log('TREE ART DRAWING COMPLETED');
 
 // প্রতিফলন
 const snap=document.createElement('canvas');snap.width=1086;snap.height=190;
