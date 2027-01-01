@@ -91,62 +91,10 @@ async function gh(path, options={}) {
 }
 
 async function readGallery(){
-  try {
-    const file = await gh("assets/data/gallery.json?ref="+BRANCH+"&_="+Date.now());
-    return {
-      sha:file.sha,
-      data:JSON.parse(atob(file.content.replace(/\n/g,"")))
-    };
-  } catch(e) {
-    if(String(e.message).includes("404")) return {sha:null,data:{photos:[]}};
-    throw e;
-  }
-}
-
-async function saveGallery(data, sha, removePath=null){
-  let lastError;
-  for(let attempt=1; attempt<=6; attempt++){
-    try{
-      const latest=await readGallery();
-      let photos=latest.data.photos||[];
-
-      if(removePath){
-        photos=photos.filter(p=>p.path!==removePath);
-      }else{
-        const merged=new Map();
-        [...photos,...(data.photos||[])].forEach(p=>{
-          if(p.path) merged.set(p.path,p);
-        });
-        photos=[...merged.values()];
-      }
-
-      const body={
-        message:removePath?"Delete memory photo":"Update memory gallery",
-        branch:BRANCH,
-        content:btoa(unescape(encodeURIComponent(
-          JSON.stringify({photos},null,2)+"\n"
-        )))
-      };
-      if(latest.sha) body.sha=latest.sha;
-
-      await gh("assets/data/gallery.json",{
-        method:"PUT",
-        headers:{"Content-Type":"application/json"},
-        body:JSON.stringify(body)
-      });
-      return;
-    }catch(e){
-      lastError=e;
-      const msg=String(e.message).toLowerCase();
-      if(!msg.includes("sha") &&
-         !msg.includes("conflict") &&
-         !msg.includes("does not match") &&
-         !msg.includes("409") &&
-         !msg.includes("422")) throw e;
-      await new Promise(resolve=>setTimeout(resolve,attempt*1000));
-    }
-  }
-  throw lastError || new Error("Gallery update failed after retries.");
+  const url=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/assets/data/gallery.json?v=${Date.now()}`;
+  const response=await fetch(url,{cache:"no-store"});
+  if(!response.ok) throw new Error(`Gallery fetch failed: ${response.status}`);
+  return {sha:null,data:await response.json()};
 }
 
 function showDashboard(){
@@ -286,7 +234,7 @@ async function loadGallery(){
       const item=document.createElement("div");
       item.className="item";
       const img=document.createElement("img");
-      img.src=photo.url||photo.path;
+      img.src=`https://${OWNER}.github.io/${REPO}/${photo.path||photo.url}`;
       img.alt=photo.name||"Memory photo";
       const name=document.createElement("div");
       name.className="small";
@@ -316,12 +264,22 @@ async function deletePhoto(path){
         branch:BRANCH
       })
     });
-    const gallery=await readGallery();
-    gallery.data.photos=(gallery.data.photos||[]).filter(p=>p.path!==path);
-    await saveGallery(gallery.data,gallery.sha,path);
-    dashStatus("Photo deleted successfully.");
+
+    dashStatus("Photo deleted. Updating gallery automatically...");
+    for(let attempt=0;attempt<30;attempt++){
+      await new Promise(resolve=>setTimeout(resolve,3000));
+      const latest=await readGallery();
+      if(!(latest.data.photos||[]).some(photo=>photo.path===path)){
+        await loadGallery();
+        dashStatus("Photo deleted successfully.");
+        return;
+      }
+    }
     await loadGallery();
-  }catch(e){dashStatus("Delete error: "+e.message);}
+    dashStatus("Photo deleted. Gallery update is taking longer; refresh shortly.");
+  }catch(e){
+    dashStatus("Delete error: "+e.message);
+  }
 }
 
 token=sessionStorage.getItem("newyear_github_token")||"";
