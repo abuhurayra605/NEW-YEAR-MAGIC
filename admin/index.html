@@ -217,17 +217,23 @@ function fileToBase64(file){
 
 async function uploadPhotos(){
   if(!selectedFiles.length)return;
+
   if(selectedFiles.some(f=>f.size>20*1024*1024))
     return dashStatus("Each photo must be 20 MB or smaller.");
+
   $("upload").disabled=true;
+  const uploaded=[];
+
   try{
     for(let i=0;i<selectedFiles.length;i++){
       const file=selectedFiles[i];
-      dashStatus(`Uploading ${i+1}/${selectedFiles.length}: ${file.name}`);
+      dashStatus(`Uploading photo ${i+1}/${selectedFiles.length}: ${file.name}`);
+
       const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
       const name=`${Date.now()}-${i}-${safe}`;
       const path="assets/photos/"+name;
       const content=await fileToBase64(file);
+
       await gh(path,{
         method:"PUT",
         headers:{"Content-Type":"application/json"},
@@ -237,17 +243,33 @@ async function uploadPhotos(){
           content
         })
       });
-      const gallery=await readGallery();
-      gallery.data.photos.push({name,path,url:path});
-      await saveGallery(gallery.data,gallery.sha);
+
+      uploaded.push({name,path,url:path});
     }
+
+    dashStatus("Saving all photos to gallery...");
+
+    const latest=await readGallery();
+    const merged=new Map();
+
+    [...(latest.data.photos||[]),...uploaded].forEach(photo=>{
+      if(photo.path)merged.set(photo.path,photo);
+    });
+
+    await saveGallery({photos:[...merged.values()]},latest.sha);
+
     selectedFiles=[];
     $("photos").value="";
     $("preview").innerHTML="";
-    dashStatus("Photos uploaded successfully!");
+    dashStatus(`${uploaded.length} photo(s) uploaded successfully!`);
     await loadGallery();
-  }catch(e){dashStatus("Upload error: "+e.message);}
-  finally{$("upload").disabled=!selectedFiles.length;}
+
+  }catch(e){
+    dashStatus("Upload error: "+e.message+
+      (uploaded.length?` (${uploaded.length} photo files uploaded; gallery update needs attention.)`:""));
+  }finally{
+    $("upload").disabled=!selectedFiles.length;
+  }
 }
 $("upload").addEventListener("click",uploadPhotos);
 
