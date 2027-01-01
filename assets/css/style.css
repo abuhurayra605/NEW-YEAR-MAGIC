@@ -605,3 +605,128 @@ button:hover {
     .hero-orbit .ring-two { width: 100% !important; }
     .hero-orbit .ring-three { height: 85% !important; }
 }
+
+/* ===== ROYAL 3D NEW YEAR TYPOGRAPHY ===== */
+
+.hero-orbit .main-title {
+    position:relative;
+    font-weight:1000;
+    letter-spacing:2px;
+    background:linear-gradient(
+        110deg,
+        #ffffff 0%,
+        #80d8ff 18%,
+        #087bff 35%,
+        #ffffff 48%,
+        #ffd978 62%,
+        #fff4c9 75%,
+        #168bff 100%
+    );
+    background-size:300% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+    filter:drop-shadow(0 3px 0 #063b91)
+           drop-shadow(0 6px 0 #041d50)
+           drop-shadow(0 0 12px #168bff)
+           drop-shadow(0 0 28px #087bff);
+    animation:titleShimmer 5s linear infinite,
+              titleGlow 2.5s ease-in-out infinite alternate;
+}
+
+.hero-orbit .main-title span {
+    background:linear-gradient(
+        100deg,
+        #ffffff,
+        #8de4ff,
+        #168bff,
+        #ffffff,
+        #ffe6a1,
+        #ffffff
+    );
+    background-size:250% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+}
+
+.hero-orbit .year {
+    font-weight:1000;
+    letter-spacing:5px;
+    background:linear-gradient(
+        180deg,
+        #ffffff 0%,
+        #b9edff 18%,
+        #4baaff 38%,
+        #087bff 58%,
+        #ffe6a1 78%,
+        #ffffff 100%
+    );
+    background-size:100% 250%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    color:transparent;
+    filter:drop-shadow(0 3px 0 #073b88)
+           drop-shadow(0 6px 0 #031b48)
+           drop-shadow(0 0 14px #168bff)
+           drop-shadow(0 0 30px #087bff)
+           drop-shadow(0 0 48px #ffd36b99);
+    animation:yearShine 4s ease-in-out infinite,
+              yearGlow 2s ease-in-out infinite alternate;
+}
+
+.hero-orbit .subtitle {
+    color:#e5f5ff;
+    font-weight:600;
+    letter-spacing:.7px;
+    text-shadow:
+        0 0 5px #ffffff,
+        0 0 12px #168bff,
+        0 0 24px #087bff,
+        0 0 35px #087bff99;
+    animation:subtitleGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes titleShimmer {
+    from {background-position:100% 50%}
+    to {background-position:-200% 50%}
+}
+@keyframes titleGlow {
+    from {filter:drop-shadow(0 3px 0 #063b91) drop-shadow(0 0 10px #168bff)}
+    to {filter:drop-shadow(0 4px 0 #063b91) drop-shadow(0 0 22px #168bff) drop-shadow(0 0 38px #087bff)}
+}
+@keyframes yearShine {
+    0%,100% {background-position:50% 0%}
+    50% {background-position:50% 100%}
+}
+@keyframes yearGlow {
+    from {transform:translateY(0) scale(1); }
+    to {transform:translateY(-2px) scale(1.035)}
+}
+@keyframes subtitleGlow {
+    from {opacity:.82;text-shadow:0 0 7px #168bff}
+    to {opacity:1;text-shadow:0 0 12px #ffffff,0 0 25px #168bff,0 0 38px #087bff}
+}
+
+@media(max-width:700px) {
+    .hero-orbit .main-title {
+        letter-spacing:1px;
+    }
+    .hero-orbit .year {
+        letter-spacing:3px;
+    }
+    .hero-orbit .subtitle {
+        letter-spacing:.2px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .hero-orbit .main-title,
+    .hero-orbit .year,
+    .hero-orbit .subtitle {
+        animation:none!important;
+    }
+}
